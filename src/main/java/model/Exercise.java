@@ -19,6 +19,11 @@ public class Exercise {
 			IllegalArgumentException("El nombre de sèries ha de ser més gran que 0");   // hauriaDeRebutjarSeriesZero() && hauriadeRebutjarSeriesNegatives()
 		}
     	
+    	if (repetitions <= 0) {
+			throw new 
+			IllegalArgumentException("El nombre de repeticions ha de ser positiu");   // hauriaDeRebutjarRepeticionsNegatives && hauriaDeRebutjarRepeticionsZero()
+		}
+    	
         this.name = name;
         this.muscleGroup = muscleGroup;
         this.sets = sets;
