@@ -9,6 +9,16 @@ public class Exercise {
     private int repetitions;
 
     public Exercise(String name, String muscleGroup, int sets, int repetitions) {
+    	if(name == null ||name.isBlank()) {
+    		throw new
+    		IllegalArgumentException("El nom de L'exercici no pot estar buit");			// hauriaDeRebutjarNomEnBlanc()
+    	}
+    	
+    	if (sets <= 0) {
+			throw new 
+			IllegalArgumentException("El nombre de sèries ha de ser més gran que 0");   // hauriaDeRebutjarSeriesZero() && hauriadeRebutjarSeriesNegatives()
+		}
+    	
         this.name = name;
         this.muscleGroup = muscleGroup;
         this.sets = sets;
