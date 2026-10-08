@@ -34,5 +34,17 @@ class ExerciseTest {
                 () -> new Exercise("Sentadilla", "Cames", -1, 12)); // rebutjar series negatives
     	
     }
+    
+    @Test
+    void hauriaDeRebutjarRepeticionsNegatives() {
+    	assertThrows(IllegalArgumentException.class,
+                () -> new Exercise("Sentadilla", "Cames", 3, -1)); // rebutjar repeticions negatives
+    }
+    
+    @Test
+    void hauriaDeRebutjarRepeticionsZero() {
+    	assertThrows(IllegalArgumentException.class,
+                () -> new Exercise("Sentadilla", "Cames", 3, 0)); //verifica que repeticions siguin !=0 
+    }
 }
 
