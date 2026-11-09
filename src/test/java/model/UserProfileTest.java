@@ -126,4 +126,18 @@ class UserProfileTest {
 
 	    assertEquals(4, profile.getTrainingDays());  // 4 dies d'entrenament
 	}
+	
+	@Test
+	void hauriaDeRebutjarZeroDiesEntrenament() {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(
+	                    22, Level.BEGINNER, Goal.STRENGTH, 0));  //menys de 1 dia
+	} 
+
+	@Test
+	void hauriaDeRebutjarMesDeSetDiesEntrenament() {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(
+	                    22, Level.BEGINNER, Goal.STRENGTH, 8)); // més de 7 dies
+	}
 }
