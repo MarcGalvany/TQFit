@@ -140,4 +140,27 @@ class UserProfileTest {
 	            () -> new UserProfile(
 	                    22, Level.BEGINNER, Goal.STRENGTH, 8)); // més de 7 dies
 	}
+	
+	@Test
+	void hauriaDeRebutjarDiesEntrenamentNegatius() {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(
+	                    22, Level.BEGINNER, Goal.STRENGTH, -1));  //valor negatiu
+	}
+
+	@Test
+	void hauriaDePermetreUnDiaEntrenament() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 1);
+
+	    assertEquals(1, profile.getTrainingDays());   //límit = 1
+	}
+
+	@Test
+	void hauriaDePermetreSetDiesEntrenament() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 7);
+
+	    assertEquals(7, profile.getTrainingDays());  //límit = 7
+	}
+	
+	
 }
