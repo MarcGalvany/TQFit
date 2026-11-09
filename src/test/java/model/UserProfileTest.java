@@ -1,0 +1,168 @@
+package model;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+
+class UserProfileTest {
+	
+	
+	//EDAT CORRECTE
+	@Test
+	void hauriaDeRebutjarEdatInferiorAlMinim() {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(15));				//edat menor de 16 anys
+	}
+	
+	@Test
+	void hauriaDeRebutjarEdatSuperiorAlMaxim() {
+	    assertThrows(IllegalArgumentException.class, 
+	            () -> new UserProfile(81));				//edat major de 80 anys
+	}
+	
+	@Test
+	void hauriaDePermetreEdatMinima() {
+	    UserProfile profile = new UserProfile(16);
+
+	    assertEquals(16, profile.getAge());  //edat igual a 16 anys
+	}
+
+	@Test
+	void hauriaDePermetreEdatMaxima() {
+	    UserProfile profile = new UserProfile(80);
+
+	    assertEquals(80, profile.getAge());   //edat igual a 80 anys
+	}
+	
+	@Test
+	void hauriaDePermetreEdatIntermedia() {
+	    UserProfile profile = new UserProfile(22);
+
+	    assertEquals(22, profile.getAge());  //edat intermèdia
+	}
+	
+	@Test
+	void hauriaDeRebutjarEdatNegativa() {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(-1));  //edat negativa
+	}
+
+	@Test
+	void hauriaDeRebutjarEdatZero() {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(0));  //edat = 0
+	}
+	
+	//NIVELL D'EXPERIÈNCIA CORRECTE
+	
+	@Test
+	void hauriaDeCrearPerfilAmbNivellPrincipiant() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER);
+
+	    assertEquals(Level.BEGINNER, profile.getLevel()); //Perfil nivell BEGINNER
+	}
+	
+	@Test
+	void hauriaDeRebutjarNivellNull() {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(22, null));  		//valor null
+	}
+	
+	@Test
+	void hauriaDeCrearPerfilAmbNivellIntermedi() {
+	    UserProfile profile = new UserProfile(22, Level.INTERMEDIATE);
+
+	    assertEquals(Level.INTERMEDIATE, profile.getLevel());  //Perfil nivell INTERMEDIATE
+	}
+
+	@Test
+	void hauriaDeCrearPerfilAmbNivellAvancat() {
+	    UserProfile profile = new UserProfile(22, Level.ADVANCED);
+
+	    assertEquals(Level.ADVANCED, profile.getLevel());       //Perfil nivell ADVANCED
+	}
+	
+	// OBJECTIU ENTRENAMENT (GOAL) CORRECTE
+	
+	@Test
+	void hauriaDeCrearPerfilAmbObjectiuForca() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH);
+
+	    assertEquals(Goal.STRENGTH, profile.getGoal());     //Perfil goal STRENGTH
+	}
+	
+	@Test
+	void hauriaDeRebutjarObjectiuNull() {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(22, Level.BEGINNER, null)); //valor null
+	}
+	
+	@Test
+	void hauriaDeCrearPerfilAmbObjectiuHipertrofia() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.HYPERTROPHY);
+
+	    assertEquals(Goal.HYPERTROPHY, profile.getGoal());		//Perfil goal HYPERTROPHY
+	}
+
+	@Test
+	void hauriaDeCrearPerfilAmbObjectiuResistencia() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.ENDURANCE);
+
+	    assertEquals(Goal.ENDURANCE, profile.getGoal());		//Perfil goal ENDURANCE
+	}
+
+	@Test
+	void hauriaDeCrearPerfilAmbObjectiuPerduaPes() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.WEIGHT_LOSS);
+
+	    assertEquals(Goal.WEIGHT_LOSS, profile.getGoal());		//Perfil goal WEIGHT LOSS
+	}
+	
+	//TRAINING DAYS CORRECTE
+	
+	@Test
+	void hauriaDeCrearPerfilAmbDiesEntrenamentValids() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 4);
+
+	    assertEquals(4, profile.getTrainingDays());  // 4 dies d'entrenament
+	}
+	
+	@Test
+	void hauriaDeRebutjarZeroDiesEntrenament() {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(
+	                    22, Level.BEGINNER, Goal.STRENGTH, 0));  //menys de 1 dia
+	} 
+
+	@Test
+	void hauriaDeRebutjarMesDeSetDiesEntrenament() {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(
+	                    22, Level.BEGINNER, Goal.STRENGTH, 8)); // més de 7 dies
+	}
+	
+	@Test
+	void hauriaDeRebutjarDiesEntrenamentNegatius() {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(
+	                    22, Level.BEGINNER, Goal.STRENGTH, -1));  //valor negatiu
+	}
+
+	@Test
+	void hauriaDePermetreUnDiaEntrenament() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 1);
+
+	    assertEquals(1, profile.getTrainingDays());   //límit = 1
+	}
+
+	@Test
+	void hauriaDePermetreSetDiesEntrenament() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 7);
+
+	    assertEquals(7, profile.getTrainingDays());  //límit = 7
+	}
+	
+	//DURADA DE LA SESSIÓ CORRECTE
+	
+	
+}

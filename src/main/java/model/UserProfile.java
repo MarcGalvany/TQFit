@@ -1,0 +1,70 @@
+package model;
+
+public class UserProfile {
+
+    private int age;
+    private int trainingDays;
+    private Level level;
+    private Goal goal;
+
+    public UserProfile(int age) {
+
+        if (age < 16 || age > 80) {
+            throw new IllegalArgumentException(
+                    "L'edat ha d'estar entre 16 i 80 anys"); 
+                    // hauriaDeRebutjarEdatSuperiorAlMaxim() && hauriaDeRebutjarEdatInferiorAlMinim()
+        }
+
+        this.age = age;
+    }
+
+    public UserProfile(int age, Level level) {
+        this(age);
+
+        if (level == null) {
+            throw new IllegalArgumentException(
+                    "El nivell no pot ser nul"); // hauriaDeRebutjarNivellNull()
+        }
+
+        this.level = level;
+    }
+    
+    public UserProfile(int age, Level level, Goal goal) {
+        this(age, level);
+
+        if (goal == null) {
+            throw new IllegalArgumentException(
+                    "L'objectiu d'entrenament no pot ser nul");  // hauriaDeRebutjarObjectiuNull() 
+        }
+
+        this.goal = goal;
+    }
+    
+    public UserProfile(int age, Level level, Goal goal, int trainingDays) {
+        this(age, level, goal);
+
+        if (trainingDays < 1 || trainingDays > 7) {
+            throw new IllegalArgumentException(
+                    "Els dies d'entrenament han d'estar entre 1 i 7");
+            		// hauriaDeRebutjarMesDeSetDiesEntrenament() && hauriaDeRebutjarZeroDiesEntrenament()
+        }
+
+        this.trainingDays = trainingDays;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public Level getLevel() {
+        return level;
+    }
+    
+    public Goal getGoal() {
+        return goal;
+    }
+    
+    public int getTrainingDays() {
+        return trainingDays;
+    }
+}
