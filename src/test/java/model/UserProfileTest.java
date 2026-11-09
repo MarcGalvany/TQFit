@@ -19,5 +19,26 @@ class UserProfileTest {
 	    assertThrows(IllegalArgumentException.class, 
 	            () -> new UserProfile(81));				//edat major de 80 anys
 	}
+	
+	@Test
+	void hauriaDePermetreEdatMinima() {
+	    UserProfile profile = new UserProfile(16);
+
+	    assertEquals(16, profile.getAge());  //edat igual a 16 anys
+	}
+
+	@Test
+	void hauriaDePermetreEdatMaxima() {
+	    UserProfile profile = new UserProfile(80);
+
+	    assertEquals(80, profile.getAge());   //edat igual a 80 anys
+	}
+	
+	@Test
+	void hauriaDePermetreEdatIntermedia() {
+	    UserProfile profile = new UserProfile(22);
+
+	    assertEquals(22, profile.getAge());  //edat intermèdia
+	}
 
 }
