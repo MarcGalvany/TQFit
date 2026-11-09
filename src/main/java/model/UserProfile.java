@@ -42,6 +42,13 @@ public class UserProfile {
     
     public UserProfile(int age, Level level, Goal goal, int trainingDays) {
         this(age, level, goal);
+
+        if (trainingDays < 1 || trainingDays > 7) {
+            throw new IllegalArgumentException(
+                    "Els dies d'entrenament han d'estar entre 1 i 7");
+            		// hauriaDeRebutjarMesDeSetDiesEntrenament() && hauriaDeRebutjarZeroDiesEntrenament()
+        }
+
         this.trainingDays = trainingDays;
     }
 
