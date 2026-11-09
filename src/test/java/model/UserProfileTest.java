@@ -162,5 +162,7 @@ class UserProfileTest {
 	    assertEquals(7, profile.getTrainingDays());  //límit = 7
 	}
 	
+	//DURADA DE LA SESSIÓ CORRECTE
+	
 	
 }
