@@ -14,6 +14,11 @@ public class Exercise {
     		IllegalArgumentException("El nom de L'exercici no pot estar buit");			// hauriaDeRebutjarNomEnBlanc()
     	}
     	
+    	if (muscleGroup == null || muscleGroup.isBlank()) {
+    	    throw new IllegalArgumentException(
+    	        "El grup muscular no pot estar buit");  //hauriaDeRebutjarGrupMuscularEnBlanc()
+    	}
+    	
     	if (sets <= 0) {
 			throw new 
 			IllegalArgumentException("El nombre de sèries ha de ser més gran que 0");   // hauriaDeRebutjarSeriesZero() && hauriadeRebutjarSeriesNegatives()
