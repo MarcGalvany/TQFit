@@ -117,5 +117,13 @@ class UserProfileTest {
 
 	    assertEquals(Goal.WEIGHT_LOSS, profile.getGoal());		//Perfil goal WEIGHT LOSS
 	}
+	
+	//TRAINING DAYS CORRECTE
+	
+	@Test
+	void hauriaDeCrearPerfilAmbDiesEntrenamentValids() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 4);
 
+	    assertEquals(4, profile.getTrainingDays());  // 4 dies d'entrenament
+	}
 }
