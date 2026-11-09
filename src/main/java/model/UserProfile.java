@@ -3,6 +3,7 @@ package model;
 public class UserProfile {
 
     private int age;
+    private int trainingDays;
     private Level level;
     private Goal goal;
 
@@ -38,6 +39,11 @@ public class UserProfile {
 
         this.goal = goal;
     }
+    
+    public UserProfile(int age, Level level, Goal goal, int trainingDays) {
+        this(age, level, goal);
+        this.trainingDays = trainingDays;
+    }
 
     public int getAge() {
         return age;
@@ -49,5 +55,9 @@ public class UserProfile {
     
     public Goal getGoal() {
         return goal;
+    }
+    
+    public int getTrainingDays() {
+        return trainingDays;
     }
 }
