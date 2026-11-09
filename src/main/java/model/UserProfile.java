@@ -30,6 +30,12 @@ public class UserProfile {
     
     public UserProfile(int age, Level level, Goal goal) {
         this(age, level);
+
+        if (goal == null) {
+            throw new IllegalArgumentException(
+                    "L'objectiu d'entrenament no pot ser nul");  // hauriaDeRebutjarObjectiuNull() 
+        }
+
         this.goal = goal;
     }
 
