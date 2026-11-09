@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 class UserProfileTest {
 	
 	
-	//Edat correcte
+	//EDAT CORRECTE
 	@Test
 	void hauriaDeRebutjarEdatInferiorAlMinim() {
 	    assertThrows(IllegalArgumentException.class,
@@ -51,6 +51,15 @@ class UserProfileTest {
 	void hauriaDeRebutjarEdatZero() {
 	    assertThrows(IllegalArgumentException.class,
 	            () -> new UserProfile(0));  //edat = 0
+	}
+	
+	//NIVELL D'EXPERIÈNCIA CORRECTE
+	
+	@Test
+	void hauriaDeCrearPerfilAmbNivellPrincipiant() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER);
+
+	    assertEquals(Level.BEGINNER, profile.getLevel()); //Perfil nivell BEGINNER
 	}
 
 }
