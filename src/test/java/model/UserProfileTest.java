@@ -81,5 +81,14 @@ class UserProfileTest {
 
 	    assertEquals(Level.ADVANCED, profile.getLevel());       //Perfil nivell ADVANCED
 	}
+	
+	// OBJECTIU ENTRENAMENT (GOAL) CORRECTE
+	
+	@Test
+	void hauriaDeCrearPerfilAmbObjectiuForca() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH);
+
+	    assertEquals(Goal.STRENGTH, profile.getGoal());     
+	}
 
 }
