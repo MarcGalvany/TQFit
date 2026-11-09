@@ -67,5 +67,19 @@ class UserProfileTest {
 	    assertThrows(IllegalArgumentException.class,
 	            () -> new UserProfile(22, null));  		//valor null
 	}
+	
+	@Test
+	void hauriaDeCrearPerfilAmbNivellIntermedi() {
+	    UserProfile profile = new UserProfile(22, Level.INTERMEDIATE);
+
+	    assertEquals(Level.INTERMEDIATE, profile.getLevel());  //Perfil nivell INTERMEDIATE
+	}
+
+	@Test
+	void hauriaDeCrearPerfilAmbNivellAvancat() {
+	    UserProfile profile = new UserProfile(22, Level.ADVANCED);
+
+	    assertEquals(Level.ADVANCED, profile.getLevel());       //Perfil nivell ADVANCED
+	}
 
 }
