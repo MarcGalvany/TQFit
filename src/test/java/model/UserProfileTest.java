@@ -88,13 +88,34 @@ class UserProfileTest {
 	void hauriaDeCrearPerfilAmbObjectiuForca() {
 	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH);
 
-	    assertEquals(Goal.STRENGTH, profile.getGoal());     
+	    assertEquals(Goal.STRENGTH, profile.getGoal());     //Perfil goal STRENGTH
 	}
 	
 	@Test
 	void hauriaDeRebutjarObjectiuNull() {
 	    assertThrows(IllegalArgumentException.class,
 	            () -> new UserProfile(22, Level.BEGINNER, null)); //valor null
+	}
+	
+	@Test
+	void hauriaDeCrearPerfilAmbObjectiuHipertrofia() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.HYPERTROPHY);
+
+	    assertEquals(Goal.HYPERTROPHY, profile.getGoal());		//Perfil goal HYPERTROPHY
+	}
+
+	@Test
+	void hauriaDeCrearPerfilAmbObjectiuResistencia() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.ENDURANCE);
+
+	    assertEquals(Goal.ENDURANCE, profile.getGoal());		//Perfil goal ENDURANCE
+	}
+
+	@Test
+	void hauriaDeCrearPerfilAmbObjectiuPerduaPes() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.WEIGHT_LOSS);
+
+	    assertEquals(Goal.WEIGHT_LOSS, profile.getGoal());		//Perfil goal WEIGHT LOSS
 	}
 
 }
