@@ -61,5 +61,11 @@ class UserProfileTest {
 
 	    assertEquals(Level.BEGINNER, profile.getLevel()); //Perfil nivell BEGINNER
 	}
+	
+	@Test
+	void hauriaDeRebutjarNivellNull() {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(22, null));  		//valor null
+	}
 
 }
