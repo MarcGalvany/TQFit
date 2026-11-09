@@ -4,6 +4,7 @@ public class UserProfile {
 
     private int age;
     private Level level;
+    private Goal goal;
 
     public UserProfile(int age) {
 
@@ -26,6 +27,11 @@ public class UserProfile {
 
         this.level = level;
     }
+    
+    public UserProfile(int age, Level level, Goal goal) {
+        this(age, level);
+        this.goal = goal;
+    }
 
     public int getAge() {
         return age;
@@ -33,5 +39,9 @@ public class UserProfile {
 
     public Level getLevel() {
         return level;
+    }
+    
+    public Goal getGoal() {
+        return goal;
     }
 }
