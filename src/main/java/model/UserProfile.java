@@ -3,17 +3,29 @@ package model;
 public class UserProfile {
 
     private int age;
+    private Level level;
 
     public UserProfile(int age) {
-    	if (age < 16 || age > 80) {
-    	    throw new IllegalArgumentException(
-    	            "L'edat ha d'estar entre 16 i 80 anys"); // hauriaDeRebutjarEdatSuperiorAlMaxim() && hauriaDeRebutjarEdatInferiorAlMinim()
-    	}
+
+        if (age < 16 || age > 80) {
+            throw new IllegalArgumentException(
+                    "L'edat ha d'estar entre 16 i 80 anys"); 
+                    // hauriaDeRebutjarEdatSuperiorAlMaxim() && hauriaDeRebutjarEdatInferiorAlMinim()
+        }
 
         this.age = age;
     }
 
+    public UserProfile(int age, Level level) {
+        this(age);
+        this.level = level;
+    }
+
     public int getAge() {
         return age;
+    }
+
+    public Level getLevel() {
+        return level;
     }
 }
