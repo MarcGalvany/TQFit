@@ -18,6 +18,12 @@ public class UserProfile {
 
     public UserProfile(int age, Level level) {
         this(age);
+
+        if (level == null) {
+            throw new IllegalArgumentException(
+                    "El nivell no pot ser nul"); // hauriaDeRebutjarNivellNull()
+        }
+
         this.level = level;
     }
 
