@@ -46,5 +46,11 @@ class ExerciseTest {
     	assertThrows(IllegalArgumentException.class,
                 () -> new Exercise("Sentadilla", "Cames", 3, 0)); //verifica que repeticions siguin !=0 
     }
+    
+    @Test
+    void hauriaDeRebutjarGrupMuscularEnBlanc() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new Exercise("Sentadilla", " ", 3, 12)); //comprovar que muscleGroup no sigui nul ni buit
+    }
 }
 
