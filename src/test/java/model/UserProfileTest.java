@@ -40,5 +40,17 @@ class UserProfileTest {
 
 	    assertEquals(22, profile.getAge());  //edat intermèdia
 	}
+	
+	@Test
+	void hauriaDeRebutjarEdatNegativa() {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(-1));  //edat negativa
+	}
+
+	@Test
+	void hauriaDeRebutjarEdatZero() {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(0));  //edat = 0
+	}
 
 }
