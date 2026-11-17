@@ -212,7 +212,21 @@ class UserProfileTest {
 	void hauriaDeCrearPerfilSenseMaterial() {
 	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 4, 60, Equipment.NO_EQUIPMENT);
 
-	    assertEquals(Equipment.NO_EQUIPMENT, profile.getEquipment());
+	    assertEquals(Equipment.NO_EQUIPMENT, profile.getEquipment()); 
+	}
+	
+	@Test
+	void hauriaDeCrearPerfilAmbMaterialDeCasa() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 4, 60, Equipment.HOME);
+
+	    assertEquals(Equipment.HOME, profile.getEquipment());
+	}
+
+	@Test
+	void hauriaDeCrearPerfilAmbMaterialDeGimnas() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 4, 60, Equipment.GYM);
+
+	    assertEquals(Equipment.GYM, profile.getEquipment());
 	}
 	
 	
