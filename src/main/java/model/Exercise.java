@@ -38,6 +38,14 @@ public class Exercise {
 			IllegalArgumentException("El nombre de repeticions ha de ser positiu");   // hauriaDeRebutjarRepeticionsNegatives && hauriaDeRebutjarRepeticionsZero()
 		}
     	
+    	if (level == null) {
+    	    throw new IllegalArgumentException("El nivell no pot ser nul");
+    	}
+
+    	if (equipment == null) {
+    	    throw new IllegalArgumentException("El material no pot ser nul");
+    	}
+    	
         this.name = name;
         this.muscleGroup = muscleGroup;
         this.sets = sets;
