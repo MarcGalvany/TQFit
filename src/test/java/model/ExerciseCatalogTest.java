@@ -41,4 +41,15 @@ class ExerciseCatalogTest {
         assertThrows(IllegalArgumentException.class,
                 () -> catalog.addExercise(new Exercise("Sentadilla", "Cames", 4, 10)));
     }
+    
+    // Encapsulament: la llista retornada per getExercises() no es pot modificar des de fora.
+    // Així no es poden saltar les validacions d'addExercise (null i duplicats).
+    @Test
+    void hauriaDeRetornarLlistaNoModificable() {
+        ExerciseCatalog catalog = new ExerciseCatalog();
+        Exercise exercise = new Exercise("Sentadilla", "Cames", 3, 12);
+
+        assertThrows(UnsupportedOperationException.class,
+                () -> catalog.getExercises().add(exercise));
+    }
 }
