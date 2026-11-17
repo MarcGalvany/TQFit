@@ -229,5 +229,11 @@ class UserProfileTest {
 	    assertEquals(Equipment.GYM, profile.getEquipment());
 	}
 	
+	@Test
+	void hauriaDeRebutjarMaterialNull() {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 4, 60, null)); //valor null
+	} 
+	
 	
 }
