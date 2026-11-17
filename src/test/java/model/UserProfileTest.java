@@ -130,22 +130,19 @@ class UserProfileTest {
 	@Test
 	void hauriaDeRebutjarZeroDiesEntrenament() {
 	    assertThrows(IllegalArgumentException.class,
-	            () -> new UserProfile(
-	                    22, Level.BEGINNER, Goal.STRENGTH, 0));  //menys de 1 dia
+	            () -> new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 0));  //menys de 1 dia
 	} 
 
 	@Test
 	void hauriaDeRebutjarMesDeSetDiesEntrenament() {
 	    assertThrows(IllegalArgumentException.class,
-	            () -> new UserProfile(
-	                    22, Level.BEGINNER, Goal.STRENGTH, 8)); // més de 7 dies
+	            () -> new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 8)); // més de 7 dies
 	}
 	
 	@Test
 	void hauriaDeRebutjarDiesEntrenamentNegatius() {
 	    assertThrows(IllegalArgumentException.class,
-	            () -> new UserProfile(
-	                    22, Level.BEGINNER, Goal.STRENGTH, -1));  //valor negatiu
+	            () -> new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, -1));  //valor negatiu
 	}
 
 	@Test
@@ -174,29 +171,39 @@ class UserProfileTest {
 	@Test
 	void hauriaDeRebutjarDuradaNegativa() {
 	    assertThrows(IllegalArgumentException.class,
-	            () -> new UserProfile(
-	                    22, Level.BEGINNER, Goal.STRENGTH, 4, -1)); //valor negatiu
+	            () -> new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 4, -1)); //valor negatiu
 	}
 
 	@Test
 	void hauriaDeRebutjarDuradaZero() {
 	    assertThrows(IllegalArgumentException.class,
-	            () -> new UserProfile(
-	                    22, Level.BEGINNER, Goal.STRENGTH, 4, 0));  //valor = 0
+	            () -> new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 4, 0));  //valor = 0
 	}
 
 	@Test
 	void hauriaDeRebutjarDuradaInferiorAlMinim() {
 	    assertThrows(IllegalArgumentException.class,
-	            () -> new UserProfile(
-	                    22, Level.BEGINNER, Goal.STRENGTH, 4, 14)); //valor < 15
+	            () -> new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 4, 14)); //valor < 15
 	}
 	
 	@Test
 	void hauriaDeRebutjarDuradaInferiorAlMaxim() {
 	    assertThrows(IllegalArgumentException.class,
-	            () -> new UserProfile(
-	                    22, Level.BEGINNER, Goal.STRENGTH, 4, 181)); //valor > 180
+	            () -> new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 4, 181)); //valor > 180
+	}
+	
+	@Test
+	void hauriaDePermetreDuradaMinima() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 4, 15);
+
+	    assertEquals(15, profile.getSessionDuration()); //límit 15 min
+	}
+
+	@Test
+	void hauriaDePermetreDuradaMaxima() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 4, 180);
+
+	    assertEquals(180, profile.getSessionDuration()); // límit 180 min
 	}
 	
 	
