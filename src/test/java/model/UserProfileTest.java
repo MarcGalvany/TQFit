@@ -171,5 +171,33 @@ class UserProfileTest {
 	    assertEquals(60, profile.getSessionDuration());
 	}
 	
+	@Test
+	void hauriaDeRebutjarDuradaNegativa() {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(
+	                    22, Level.BEGINNER, Goal.STRENGTH, 4, -1)); //valor negatiu
+	}
+
+	@Test
+	void hauriaDeRebutjarDuradaZero() {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(
+	                    22, Level.BEGINNER, Goal.STRENGTH, 4, 0));  //valor = 0
+	}
+
+	@Test
+	void hauriaDeRebutjarDuradaInferiorAlMinim() {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(
+	                    22, Level.BEGINNER, Goal.STRENGTH, 4, 14)); //valor < 15
+	}
+	
+	@Test
+	void hauriaDeRebutjarDuradaInferiorAlMaxim() {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(
+	                    22, Level.BEGINNER, Goal.STRENGTH, 4, 181)); //valor > 180
+	}
+	
 	
 }
