@@ -164,5 +164,12 @@ class UserProfileTest {
 	
 	//DURADA DE LA SESSIÓ CORRECTE
 	
+	@Test
+	void hauriaDeCrearPerfilAmbDuradaSessioValida() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 4, 60);
+
+	    assertEquals(60, profile.getSessionDuration());
+	}
+	
 	
 }
