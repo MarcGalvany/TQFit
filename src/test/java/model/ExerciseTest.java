@@ -67,5 +67,33 @@ class ExerciseTest {
         assertEquals(Level.BEGINNER, exercise.getLevel());
         assertEquals(Equipment.GYM, exercise.getEquipment());
     }
+    
+    @Test
+    void shouldRejectNullLevel() {
+        assertThrows(IllegalArgumentException.class, () ->
+            new Exercise(
+                "Bench Press",
+                "Chest",
+                3,
+                10,
+                null,
+                Equipment.GYM
+            )
+        );
+    }
+
+    @Test
+    void shouldRejectNullEquipment() {
+        assertThrows(IllegalArgumentException.class, () ->
+            new Exercise(
+                "Bench Press",
+                "Chest",
+                3,
+                10,
+                Level.BEGINNER,
+                null
+            )
+        );
+    }
 }
 
