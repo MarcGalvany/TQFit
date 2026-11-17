@@ -52,5 +52,20 @@ class ExerciseTest {
         assertThrows(IllegalArgumentException.class,
                 () -> new Exercise("Sentadilla", " ", 3, 12)); //comprovar que muscleGroup no sigui nul ni buit
     }
+    
+    @Test
+    void testCreateExerciseWithLevelAndEquipment() {
+        Exercise exercise = new Exercise(
+            "Bench Press",
+            "Chest",
+            3,
+            10,
+            Level.BEGINNER,
+            Equipment.GYM
+        );
+
+        assertEquals(Level.BEGINNER, exercise.getLevel());
+        assertEquals(Equipment.GYM, exercise.getEquipment());
+    }
 }
 
