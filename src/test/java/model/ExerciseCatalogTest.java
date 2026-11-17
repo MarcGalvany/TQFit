@@ -30,4 +30,15 @@ class ExerciseCatalogTest {
         assertThrows(IllegalArgumentException.class,
                 () -> catalog.addExercise(null));
     }
+    
+    // Partició invàlida: afegir un exercici amb un nom que ja existeix al catàleg.        
+    // Dos exercicis amb el mateix nom es consideren duplicats encara que siguin objectes diferents.
+    @Test
+    void hauriaDeRebutjarExerciciDuplicat() {
+        ExerciseCatalog catalog = new ExerciseCatalog();
+        catalog.addExercise(new Exercise("Sentadilla", "Cames", 3, 12));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> catalog.addExercise(new Exercise("Sentadilla", "Cames", 4, 10)));
+    }
 }
