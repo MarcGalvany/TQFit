@@ -55,6 +55,12 @@ public class UserProfile {
     
     public UserProfile(int age, Level level, Goal goal, int trainingDays, int sessionDuration) {
 		this(age, level, goal, trainingDays);
+		
+		if (sessionDuration < 15 || sessionDuration > 180) {
+		 throw new IllegalArgumentException(
+		         "La durada de la sessió ha d'estar entre 15 i 180 minuts");
+		}
+		
 		this.sessionDuration = sessionDuration;
 	}
 
