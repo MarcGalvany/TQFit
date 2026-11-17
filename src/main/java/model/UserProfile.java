@@ -4,9 +4,12 @@ public class UserProfile {
 
     private int age;
     private int trainingDays;
+    private int sessionDuration;
     private Level level;
     private Goal goal;
-
+    private Equipment equipment;
+    
+    //CONSTRUCTORS
     public UserProfile(int age) {
 
         if (age < 16 || age > 80) {
@@ -51,7 +54,29 @@ public class UserProfile {
 
         this.trainingDays = trainingDays;
     }
-
+    
+    public UserProfile(int age, Level level, Goal goal, int trainingDays, int sessionDuration) {
+		this(age, level, goal, trainingDays);
+		
+		if (sessionDuration < 15 || sessionDuration > 180) {
+		 throw new IllegalArgumentException(
+		         "La durada de la sessió ha d'estar entre 15 i 180 minuts");
+		}
+		
+		this.sessionDuration = sessionDuration;
+	}
+    
+    public UserProfile(int age, Level level, Goal goal, int trainingDays, int sessionDuration, Equipment equipment) {
+		this(age, level, goal, trainingDays, sessionDuration);
+		
+	    if (equipment == null) {
+	        throw new IllegalArgumentException("El material disponible no pot ser nul");
+	    }
+		this.equipment = equipment;
+	}
+    
+    
+    //GETTERS
     public int getAge() {
         return age;
     }
@@ -66,5 +91,13 @@ public class UserProfile {
     
     public int getTrainingDays() {
         return trainingDays;
+    }
+    
+    public int getSessionDuration() {
+        return sessionDuration;
+    }
+    
+    public Equipment getEquipment() {
+        return equipment;
     }
 }

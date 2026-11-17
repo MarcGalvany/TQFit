@@ -130,22 +130,19 @@ class UserProfileTest {
 	@Test
 	void hauriaDeRebutjarZeroDiesEntrenament() {
 	    assertThrows(IllegalArgumentException.class,
-	            () -> new UserProfile(
-	                    22, Level.BEGINNER, Goal.STRENGTH, 0));  //menys de 1 dia
+	            () -> new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 0));  //menys de 1 dia
 	} 
 
 	@Test
 	void hauriaDeRebutjarMesDeSetDiesEntrenament() {
 	    assertThrows(IllegalArgumentException.class,
-	            () -> new UserProfile(
-	                    22, Level.BEGINNER, Goal.STRENGTH, 8)); // més de 7 dies
+	            () -> new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 8)); // més de 7 dies
 	}
 	
 	@Test
 	void hauriaDeRebutjarDiesEntrenamentNegatius() {
 	    assertThrows(IllegalArgumentException.class,
-	            () -> new UserProfile(
-	                    22, Level.BEGINNER, Goal.STRENGTH, -1));  //valor negatiu
+	            () -> new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, -1));  //valor negatiu
 	}
 
 	@Test
@@ -163,6 +160,80 @@ class UserProfileTest {
 	}
 	
 	//DURADA DE LA SESSIÓ CORRECTE
+	
+	@Test
+	void hauriaDeCrearPerfilAmbDuradaSessioValida() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 4, 60);
+
+	    assertEquals(60, profile.getSessionDuration());
+	}
+	
+	@Test
+	void hauriaDeRebutjarDuradaNegativa() {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 4, -1)); //valor negatiu
+	}
+
+	@Test
+	void hauriaDeRebutjarDuradaZero() {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 4, 0));  //valor = 0
+	}
+
+	@Test
+	void hauriaDeRebutjarDuradaInferiorAlMinim() {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 4, 14)); //valor < 15
+	}
+	
+	@Test
+	void hauriaDeRebutjarDuradaInferiorAlMaxim() {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 4, 181)); //valor > 180
+	}
+	
+	@Test
+	void hauriaDePermetreDuradaMinima() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 4, 15);
+
+	    assertEquals(15, profile.getSessionDuration()); //límit 15 min
+	}
+
+	@Test
+	void hauriaDePermetreDuradaMaxima() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 4, 180);
+
+	    assertEquals(180, profile.getSessionDuration()); // límit 180 min
+	}
+	
+	// MATERIAL DISPONIBLE CORRECTE
+	
+	@Test
+	void hauriaDeCrearPerfilSenseMaterial() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 4, 60, Equipment.NO_EQUIPMENT);
+
+	    assertEquals(Equipment.NO_EQUIPMENT, profile.getEquipment()); 
+	}
+	
+	@Test
+	void hauriaDeCrearPerfilAmbMaterialDeCasa() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 4, 60, Equipment.HOME);
+
+	    assertEquals(Equipment.HOME, profile.getEquipment());
+	}
+
+	@Test
+	void hauriaDeCrearPerfilAmbMaterialDeGimnas() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 4, 60, Equipment.GYM);
+
+	    assertEquals(Equipment.GYM, profile.getEquipment());
+	}
+	
+	@Test
+	void hauriaDeRebutjarMaterialNull() {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 4, 60, null)); //valor null
+	} 
 	
 	
 }
