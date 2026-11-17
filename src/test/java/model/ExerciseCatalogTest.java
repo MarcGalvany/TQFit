@@ -4,11 +4,20 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
+import org.junit.jupiter.api.Test;
+
 class ExerciseCatalogTest {
 
-	@Test
-	void test() {
-		fail("Not yet implemented");
-	}
+    // Partició vàlida: afegir un exercici a un catàleg buit.
+    // Comprova que, després d'afegir-lo, el catàleg conté exactament aquest exercici.
+    @Test
+    void hauriaDePermetreAfegirUnExercici() {
+        ExerciseCatalog catalog = new ExerciseCatalog();
+        Exercise exercise = new Exercise("Sentadilla", "Cames", 3, 12);
 
+        catalog.addExercise(exercise);
+
+        assertEquals(1, catalog.getExercises().size());          // s'ha afegit un exercici
+        assertTrue(catalog.getExercises().contains(exercise));   // és l'exercici afegit
+    }
 }
