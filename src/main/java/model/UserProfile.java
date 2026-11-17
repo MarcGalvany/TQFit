@@ -7,7 +7,9 @@ public class UserProfile {
     private int sessionDuration;
     private Level level;
     private Goal goal;
-
+    private Equipment equipment;
+    
+    //CONSTRUCTORS
     public UserProfile(int age) {
 
         if (age < 16 || age > 80) {
@@ -63,7 +65,14 @@ public class UserProfile {
 		
 		this.sessionDuration = sessionDuration;
 	}
-
+    
+    public UserProfile(int age, Level level, Goal goal, int trainingDays, int sessionDuration, Equipment equipment) {
+		this(age, level, goal, trainingDays, sessionDuration);
+		this.equipment = equipment;
+	}
+    
+    
+    //GETTERS
     public int getAge() {
         return age;
     }
@@ -82,5 +91,9 @@ public class UserProfile {
     
     public int getSessionDuration() {
         return sessionDuration;
+    }
+    
+    public Equipment getEquipment() {
+        return equipment;
     }
 }
