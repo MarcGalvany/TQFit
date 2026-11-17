@@ -206,5 +206,14 @@ class UserProfileTest {
 	    assertEquals(180, profile.getSessionDuration()); // límit 180 min
 	}
 	
+	// MATERIAL DISPONIBLE CORRECTE
+	
+	@Test
+	void hauriaDeCrearPerfilSenseMaterial() {
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 4, 60, Equipment.NO_EQUIPMENT);
+
+	    assertEquals(Equipment.NO_EQUIPMENT, profile.getEquipment());
+	}
+	
 	
 }
