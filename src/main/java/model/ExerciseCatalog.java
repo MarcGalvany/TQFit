@@ -29,8 +29,8 @@ public class ExerciseCatalog {
         exercises.add(exercise);
     }
 
-    // Retorna els exercicis del catàleg.
+    // Retorna els exercicis del catàleg en una llista no modificable.
     public List<Exercise> getExercises() {
-        return exercises;
+        return List.copyOf(exercises);
     }
 }
