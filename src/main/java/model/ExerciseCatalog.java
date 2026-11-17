@@ -20,7 +20,13 @@ public class ExerciseCatalog {
         if(exercise==null) {
         	throw new IllegalArgumentException("L'exercici no pot ser nul");
         }
-    	exercises.add(exercise);
+    	for (Exercise existing : exercises) {
+    		if(existing.getName().equals(exercise.getName())) {
+    			throw new IllegalArgumentException("Ja existeix un exercici amb el nom " + exercise.getName());
+    		}
+    	}
+        
+        exercises.add(exercise);
     }
 
     // Retorna els exercicis del catàleg.
