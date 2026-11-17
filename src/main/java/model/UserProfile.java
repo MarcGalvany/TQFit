@@ -4,6 +4,7 @@ public class UserProfile {
 
     private int age;
     private int trainingDays;
+    private int sessionDuration;
     private Level level;
     private Goal goal;
 
@@ -51,6 +52,11 @@ public class UserProfile {
 
         this.trainingDays = trainingDays;
     }
+    
+    public UserProfile(int age, Level level, Goal goal, int trainingDays, int sessionDuration) {
+		this(age, level, goal, trainingDays);
+		this.sessionDuration = sessionDuration;
+	}
 
     public int getAge() {
         return age;
@@ -66,5 +72,9 @@ public class UserProfile {
     
     public int getTrainingDays() {
         return trainingDays;
+    }
+    
+    public int getSessionDuration() {
+        return sessionDuration;
     }
 }
