@@ -68,6 +68,10 @@ public class UserProfile {
     
     public UserProfile(int age, Level level, Goal goal, int trainingDays, int sessionDuration, Equipment equipment) {
 		this(age, level, goal, trainingDays, sessionDuration);
+		
+	    if (equipment == null) {
+	        throw new IllegalArgumentException("El material disponible no pot ser nul");
+	    }
 		this.equipment = equipment;
 	}
     
