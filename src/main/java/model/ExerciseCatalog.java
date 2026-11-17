@@ -15,8 +15,12 @@ public class ExerciseCatalog {
     }
 
     // Afegeix un exercici al catàleg. hauriaDePermetreAfegirUnExercici()
+ // Precondició: l'exercici no pot ser null. hauriaDeRebutjarExerciciNull()
     public void addExercise(Exercise exercise) {
-        exercises.add(exercise);
+        if(exercise==null) {
+        	throw new IllegalArgumentException("L'exercici no pot ser nul");
+        }
+    	exercises.add(exercise);
     }
 
     // Retorna els exercicis del catàleg.
