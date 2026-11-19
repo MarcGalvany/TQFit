@@ -19,9 +19,17 @@ public class WorkoutSession {
 
     // Afegeix un exercici a la sessió.
     // Precondició: l'exercici no pot ser null. hauriaDeRebutjarExerciciNull()
+    // Precondició: no pot haver-hi cap exercici amb el mateix nom. hauriaDeRebutjarExerciciDuplicat()
     public void addExercise(Exercise exercise) {
     	if (exercise == null) {
             throw new IllegalArgumentException("L'exercici no pot ser nul");
+        }
+        
+    	for (Exercise existing : exercises) {
+            if (existing.getName().equals(exercise.getName())) {
+                throw new IllegalArgumentException(
+                        "L'exercici " + exercise.getName() + " ja és a la sessió");
+            }
         }
         exercises.add(exercise);
     }
