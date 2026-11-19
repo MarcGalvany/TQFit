@@ -38,4 +38,15 @@ class WorkoutSessionTest {
         assertThrows(IllegalArgumentException.class,
                 () -> session.addExercise(new Exercise("Sentadilla", "Cames", 4, 10)));
     }
+    
+ // Càlcul de la durada: cada sèrie compta 2 minuts (inclou descans).
+    // Dos exercicis de 3 i 4 sèries → (3 + 4) * 2 = 14 minuts.
+    @Test
+    void hauriaDeCalcularDuradaTotal() {
+        WorkoutSession session = new WorkoutSession(60);
+        session.addExercise(new Exercise("Sentadilla", "Cames", 3, 12));
+        session.addExercise(new Exercise("Flexions", "Pit", 4, 10));
+
+        assertEquals(14, session.getTotalDuration());
+    }
 }
