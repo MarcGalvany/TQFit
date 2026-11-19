@@ -71,4 +71,23 @@ class WorkoutSessionTest {
 
         assertEquals(20, session.getTotalDuration());
     }
+    
+    // Loop testing (getTotalDuration): 0 iteracions del bucle.
+    // Una sessió buida ha de tenir durada 0.
+    @Test
+    void hauriaDeTenirDuradaZeroSiEsBuida() {
+        WorkoutSession session = new WorkoutSession(60);
+
+        assertEquals(0, session.getTotalDuration());
+    }
+
+    // Loop testing (getTotalDuration): 1 iteració del bucle.
+    // Un exercici de 3 sèries → 3 * 2 = 6 minuts.
+    @Test
+    void hauriaDeCalcularDuradaAmbUnExercici() {
+        WorkoutSession session = new WorkoutSession(60);
+        session.addExercise(new Exercise("Sentadilla", "Cames", 3, 12));
+
+        assertEquals(6, session.getTotalDuration());
+    }
 }
