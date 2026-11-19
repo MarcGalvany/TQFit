@@ -107,4 +107,11 @@ class WorkoutSessionTest {
         assertThrows(IllegalArgumentException.class,
                 () -> new WorkoutSession(maxDuration));
     }
+    
+    // Data driven + caixa negra: valors frontera vàlids de maxDuration (15 i 180).
+    @ParameterizedTest
+    @ValueSource(ints = {15, 180})
+    void hauriaDePermetreDuradaMaximaAlsLimits(int maxDuration) {
+        assertDoesNotThrow(() -> new WorkoutSession(maxDuration));
+    }
 }
