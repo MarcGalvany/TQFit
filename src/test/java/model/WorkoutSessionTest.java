@@ -60,4 +60,15 @@ class WorkoutSessionTest {
         assertThrows(IllegalArgumentException.class,
                 () -> session.addExercise(new Exercise("Flexions", "Pit", 5, 10)));
     }
+    
+    // Valor límit: la durada total és exactament igual a la màxima → s'ha d'acceptar.
+    // Màxim 20 min: 6 sèries (12 min) + 4 sèries (8 min) = 20 min.
+    @Test
+    void hauriaDePermetreDuradaIgualALaMaxima() {
+        WorkoutSession session = new WorkoutSession(20);
+        session.addExercise(new Exercise("Sentadilla", "Cames", 6, 12));
+        session.addExercise(new Exercise("Flexions", "Pit", 4, 10));
+
+        assertEquals(20, session.getTotalDuration());
+    }
 }
