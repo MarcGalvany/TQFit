@@ -17,8 +17,12 @@ public class WorkoutSession {
         this.exercises = new ArrayList<>();
     }
 
-    // Afegeix un exercici a la sessió. hauriaDePermetreAfegirUnExercici()
+    // Afegeix un exercici a la sessió.
+    // Precondició: l'exercici no pot ser null. hauriaDeRebutjarExerciciNull()
     public void addExercise(Exercise exercise) {
+    	if (exercise == null) {
+            throw new IllegalArgumentException("L'exercici no pot ser nul");
+        }
         exercises.add(exercise);
     }
 
