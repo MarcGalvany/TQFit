@@ -33,7 +33,13 @@ public class WorkoutSession {
                         "L'exercici " + exercise.getName() + " ja és a la sessió");
             }
         }
-    	
+    	// Precondició: la durada total no pot superar maxDuration.
+        // hauriaDeRebutjarExerciciQueSuperaDuradaMaxima()
+        int novaDurada = getTotalDuration() + exercise.getSets() * MINUTS_PER_SERIE;
+        if (novaDurada > maxDuration) {
+            throw new IllegalArgumentException(
+                    "L'exercici " + exercise.getName() + " supera la durada màxima de la sessió");
+        }
 
         exercises.add(exercise);
     }
