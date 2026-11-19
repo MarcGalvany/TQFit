@@ -6,9 +6,16 @@ import org.junit.jupiter.api.Test;
 
 class WorkoutSessionTest {
 
-	@Test
-	void test() {
-		fail("Not yet implemented");
-	}
+    // Partició vàlida: afegir un exercici a una sessió buida amb temps suficient.
+    // Comprova que la sessió conté exactament aquest exercici.
+    @Test
+    void hauriaDePermetreAfegirUnExercici() {
+        WorkoutSession session = new WorkoutSession(60);
+        Exercise exercise = new Exercise("Sentadilla", "Cames", 3, 12);
 
+        session.addExercise(exercise);
+
+        assertEquals(1, session.getExercises().size());
+        assertTrue(session.getExercises().contains(exercise));
+    }
 }
