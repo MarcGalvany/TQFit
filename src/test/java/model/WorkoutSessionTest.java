@@ -49,4 +49,15 @@ class WorkoutSessionTest {
 
         assertEquals(14, session.getTotalDuration());
     }
+    
+    // Partició invàlida: afegir un exercici que fa superar la durada màxima.
+    // Màxim 20 min: 6 sèries (12 min) + 5 sèries (10 min) = 22 min > 20 → s'ha de rebutjar.
+    @Test
+    void hauriaDeRebutjarExerciciQueSuperaDuradaMaxima() {
+        WorkoutSession session = new WorkoutSession(20);
+        session.addExercise(new Exercise("Sentadilla", "Cames", 6, 12));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> session.addExercise(new Exercise("Flexions", "Pit", 5, 10)));
+    }
 }
