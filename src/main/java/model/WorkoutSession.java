@@ -11,6 +11,8 @@ public class WorkoutSession {
 
     private int maxDuration;
     private List<Exercise> exercises;
+    // Minuts que compta cada sèrie (inclou el descans).
+    private static final int MINUTS_PER_SERIE = 2;
 
     public WorkoutSession(int maxDuration) {
         this.maxDuration = maxDuration;
@@ -37,5 +39,15 @@ public class WorkoutSession {
     // Retorna els exercicis de la sessió.
     public List<Exercise> getExercises() {
         return exercises;
+    }
+    
+    // Retorna la durada total de la sessió en minuts: suma de sèries * MINUTS_PER_SERIE.
+    // hauriaDeCalcularDuradaTotal()
+    public int getTotalDuration() {
+        int total = 0;
+        for (Exercise exercise : exercises) {
+            total += exercise.getSets() * MINUTS_PER_SERIE;
+        }
+        return total;
     }
 }
