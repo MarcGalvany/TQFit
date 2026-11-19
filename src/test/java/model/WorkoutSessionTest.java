@@ -27,4 +27,15 @@ class WorkoutSessionTest {
         assertThrows(IllegalArgumentException.class,
                 () -> session.addExercise(null));
     }
+    
+    // Partició invàlida: afegir un exercici amb un nom que ja és a la sessió.
+    // Regla: no hi pot haver exercicis duplicats dins d'una mateixa sessió.
+    @Test
+    void hauriaDeRebutjarExerciciDuplicat() {
+        WorkoutSession session = new WorkoutSession(60);
+        session.addExercise(new Exercise("Sentadilla", "Cames", 3, 12));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> session.addExercise(new Exercise("Sentadilla", "Cames", 4, 10)));
+    }
 }
