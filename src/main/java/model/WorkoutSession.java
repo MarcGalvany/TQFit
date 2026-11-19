@@ -14,7 +14,13 @@ public class WorkoutSession {
     // Minuts que compta cada sèrie (inclou el descans).
     private static final int MINUTS_PER_SERIE = 2;
 
+    // Precondició: maxDuration ha d'estar entre 15 i 180 minuts.
+    // hauriaDeRebutjarDuradaMaximaForaDeRang()
     public WorkoutSession(int maxDuration) {
+        if (maxDuration < 15 || maxDuration > 180) {
+            throw new IllegalArgumentException(
+                    "La durada màxima ha d'estar entre 15 i 180 minuts");
+        }
         this.maxDuration = maxDuration;
         this.exercises = new ArrayList<>();
     }
