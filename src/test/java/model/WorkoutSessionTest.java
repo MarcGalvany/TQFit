@@ -4,6 +4,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+
 class WorkoutSessionTest {
 
     // Partició vàlida: afegir un exercici a una sessió buida amb temps suficient.
@@ -89,5 +92,19 @@ class WorkoutSessionTest {
         session.addExercise(new Exercise("Sentadilla", "Cames", 3, 12));
 
         assertEquals(6, session.getTotalDuration());
+    }
+    
+    
+    // Data driven + caixa negra: particions invàlides i valors frontera de maxDuration.
+    // Rang vàlid: 15-180 minuts (mateix que UserProfile).
+    //  -1 → partició invàlida (negatiu)
+    //   0 → partició invàlida (zero)
+    //  14 → valor frontera exterior inferior
+    // 181 → valor frontera exterior superior
+    @ParameterizedTest
+    @ValueSource(ints = {-1, 0, 14, 181})
+    void hauriaDeRebutjarDuradaMaximaFueraDeRang(int maxDuration) {
+        assertThrows(IllegalArgumentException.class,
+                () -> new WorkoutSession(maxDuration));
     }
 }
