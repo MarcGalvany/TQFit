@@ -18,4 +18,13 @@ class WorkoutSessionTest {
         assertEquals(1, session.getExercises().size());
         assertTrue(session.getExercises().contains(exercise));
     }
+    
+    // Partició invàlida: afegir un exercici null a la sessió.
+    @Test
+    void hauriaDeRebutjarExerciciNull() {
+        WorkoutSession session = new WorkoutSession(60);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> session.addExercise(null));
+    }
 }
