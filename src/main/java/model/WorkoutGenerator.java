@@ -17,7 +17,13 @@ public class WorkoutGenerator {
     public WorkoutPlan generateWorkout(UserProfile profile) {
         WorkoutPlan plan = new WorkoutPlan();
 
-        plan.addSession(DayOfWeek.MONDAY, new WorkoutSession(profile.getSessionDuration()));
+        WorkoutSession session = new WorkoutSession(profile.getSessionDuration());
+
+        for (Exercise exercise : catalog.getExercises()) {
+            session.addExercise(exercise);
+        }
+
+        plan.addSession(DayOfWeek.MONDAY, session);
 
         return plan;
     }
