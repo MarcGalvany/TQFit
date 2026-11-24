@@ -30,4 +30,6 @@ public class WorkoutPlan {
     public List<WorkoutSession> getSessions() {
         return List.copyOf(sessions.values());
     }
+    
+    
 }

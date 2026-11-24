@@ -32,4 +32,20 @@ class WorkoutPlanTest {
         assertEquals(1, plan.getSessions().size());
         assertSame(session, plan.getSessions().get(0));
     }
+    
+    /**
+     * Comprova que no es poden afegir dues sessions d'entrenament
+     * al mateix dia de la setmana.
+     */
+    @Test
+    void hauriaDeRebutjarDuesSessionsElMateixDia() {
+        WorkoutPlan plan = new WorkoutPlan();
+        WorkoutSession primera = new WorkoutSession(60);
+        WorkoutSession segona = new WorkoutSession(45);
+
+        plan.addSession(DayOfWeek.MONDAY, primera);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> plan.addSession(DayOfWeek.MONDAY, segona));
+    }
 }
