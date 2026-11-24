@@ -78,7 +78,9 @@ public class WorkoutGenerator {
 
                 if (compatibleLevel && compatibleEquipment && muscleAvailable) {
                     Exercise adaptedExercise = adaptExercise(exercise, profile.getGoal());
-                    session.addExercise(adaptedExercise);
+                    if (session.getTotalDuration() + adaptedExercise.getSets() * 2 <= profile.getSessionDuration()) {
+                        session.addExercise(adaptedExercise);
+                    }
                     currentMuscleGroups.add(exercise.getMuscleGroup());
                 }
             }
