@@ -251,4 +251,28 @@ class WorkoutGeneratorTest {
 
         assertThrows(IllegalArgumentException.class, () -> generator.generateWorkout(null));
     }
+    
+    /**
+     * Comprova que el generador distribueix els grups musculars
+     * entre diferents sessions d'entrenament.
+     */
+    @Test
+    void hauriaDeDistribuirGrupsMuscularsEntreSessions() {
+        ExerciseCatalog catalog = new ExerciseCatalog();
+
+        catalog.addExercise(new Exercise("Flexions", "Pit", 3, 12, Level.BEGINNER, Equipment.NO_EQUIPMENT));
+        catalog.addExercise(new Exercise("Dominades", "Esquena", 3, 8, Level.BEGINNER, Equipment.NO_EQUIPMENT));
+
+        UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 2, 60, Equipment.NO_EQUIPMENT);
+
+        WorkoutGenerator generator = new WorkoutGenerator(catalog);
+        WorkoutPlan plan = generator.generateWorkout(profile);
+
+        assertFalse(plan.getSessions().get(0).getExercises().isEmpty());
+        assertFalse(plan.getSessions().get(1).getExercises().isEmpty());
+
+        assertNotEquals(
+                plan.getSessions().get(0).getExercises().get(0).getMuscleGroup(),
+                plan.getSessions().get(1).getExercises().get(0).getMuscleGroup());
+    }
 }
