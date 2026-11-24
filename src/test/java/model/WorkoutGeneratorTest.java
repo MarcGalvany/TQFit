@@ -224,4 +224,20 @@ class WorkoutGeneratorTest {
 
         assertTrue(plan.getSessions().get(0).getTotalDuration() <= 15);
     }
+    
+    /**
+     * Comprova que el generador informa quan no hi ha exercicis
+     * compatibles amb el perfil de l'usuari.
+     */
+    @Test
+    void hauriaDeRebutjarCatalegSenseExercicisCompatibles() {
+        ExerciseCatalog catalog = new ExerciseCatalog();
+        catalog.addExercise(new Exercise("Flexions", "Pit", 3, 12, Level.BEGINNER, Equipment.NO_EQUIPMENT));
+
+        UserProfile profile = new UserProfile(22, Level.ADVANCED, Goal.STRENGTH, 1, 60, Equipment.GYM);
+
+        WorkoutGenerator generator = new WorkoutGenerator(catalog);
+
+        assertThrows(IllegalStateException.class, () -> generator.generateWorkout(profile));
+    }
 }
