@@ -188,4 +188,22 @@ class WorkoutGeneratorTest {
 
         assertEquals(3, plan.getSessions().size());
     }
+    
+    /**
+     * Comprova que el generador evita entrenar el mateix grup muscular
+     * en dos dies consecutius.
+     */
+    @Test
+    void hauriaDEvitarRepetirGrupMuscularEnDiesConsecutius() {
+        ExerciseCatalog catalog = new ExerciseCatalog();
+        catalog.addExercise(new Exercise("Flexions", "Pit", 3, 12, Level.BEGINNER, Equipment.NO_EQUIPMENT));
+
+        UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 2, 60, Equipment.NO_EQUIPMENT);
+
+        WorkoutGenerator generator = new WorkoutGenerator(catalog);
+        WorkoutPlan plan = generator.generateWorkout(profile);
+
+        assertTrue(plan.getSessions().get(0).getExercises().stream().anyMatch(e -> e.getMuscleGroup().equals("Pit")));
+        assertFalse(plan.getSessions().get(1).getExercises().stream().anyMatch(e -> e.getMuscleGroup().equals("Pit")));
+    }
 }
