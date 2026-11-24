@@ -63,6 +63,11 @@ public class WorkoutGenerator {
      * @return rutina d'entrenament generada
      */
     public WorkoutPlan generateWorkout(UserProfile profile) {
+    	
+    	if (profile == null) {
+    	    throw new IllegalArgumentException("El perfil d'usuari no pot ser nul");
+    	}
+    	
         WorkoutPlan plan = new WorkoutPlan();
         DayOfWeek[] days = DayOfWeek.values();
         List<String> previousMuscleGroups = new ArrayList<>();
