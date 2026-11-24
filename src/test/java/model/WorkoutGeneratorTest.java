@@ -171,4 +171,21 @@ class WorkoutGeneratorTest {
         assertEquals(3, generatedExercise.getSets());
         assertEquals(15, generatedExercise.getRepetitions());
     }
+    
+    /**
+     * Comprova que el generador crea tantes sessions com dies
+     * d'entrenament indica el perfil de l'usuari.
+     */
+    @Test
+    void hauriaDeGenerarTantesSessionsComDiesEntrenament() {
+        ExerciseCatalog catalog = new ExerciseCatalog();
+        catalog.addExercise(new Exercise("Flexions", "Pit", 3, 12, Level.BEGINNER, Equipment.NO_EQUIPMENT));
+
+        UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 3, 60, Equipment.NO_EQUIPMENT);
+
+        WorkoutGenerator generator = new WorkoutGenerator(catalog);
+        WorkoutPlan plan = generator.generateWorkout(profile);
+
+        assertEquals(3, plan.getSessions().size());
+    }
 }
