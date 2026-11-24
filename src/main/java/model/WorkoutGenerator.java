@@ -7,6 +7,20 @@ public class WorkoutGenerator {
     public WorkoutGenerator(ExerciseCatalog catalog) {
         this.catalog = catalog;
     }
+    
+    /**
+     * Comprova si el material de l'usuari és compatible amb el requerit
+     * per l'exercici.
+     */
+    private boolean isEquipmentCompatible(Equipment userEquipment, Equipment exerciseEquipment) {
+        if (userEquipment == Equipment.GYM) {
+            return true;
+        }
+        if (userEquipment == Equipment.HOME) {
+            return exerciseEquipment != Equipment.GYM;
+        }
+        return exerciseEquipment == Equipment.NO_EQUIPMENT;
+    }
 
     /**
      * Genera una rutina d'entrenament a partir del perfil de l'usuari.
@@ -20,7 +34,7 @@ public class WorkoutGenerator {
         WorkoutSession session = new WorkoutSession(profile.getSessionDuration());
 
         for (Exercise exercise : catalog.getExercises()) {
-            if (exercise.getLevel().ordinal() <= profile.getLevel().ordinal()) {
+            if (exercise.getLevel().ordinal() <= profile.getLevel().ordinal() && isEquipmentCompatible(profile.getEquipment(), exercise.getEquipment())) {
                 session.addExercise(exercise);
             }
         }
