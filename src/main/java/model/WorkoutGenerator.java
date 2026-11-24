@@ -21,6 +21,37 @@ public class WorkoutGenerator {
         }
         return exerciseEquipment == Equipment.NO_EQUIPMENT;
     }
+    
+    /**
+     * Adapta les sèries i repeticions d'un exercici segons l'objectiu de l'usuari.
+     */
+    private Exercise adaptExercise(Exercise exercise, Goal goal) {
+        int sets;
+        int repetitions;
+
+        switch (goal) {
+            case STRENGTH:
+                sets = 4;
+                repetitions = 5;
+                break;
+            case HYPERTROPHY:
+                sets = 3;
+                repetitions = 10;
+                break;
+            case ENDURANCE:
+                sets = 3;
+                repetitions = 18;
+                break;
+            case WEIGHT_LOSS:
+                sets = 3;
+                repetitions = 15;
+                break;
+            default:
+                throw new IllegalArgumentException("Objectiu no vàlid");
+        }
+
+        return new Exercise(exercise.getName(), exercise.getMuscleGroup(), sets, repetitions, exercise.getLevel(), exercise.getEquipment());
+    }
 
     /**
      * Genera una rutina d'entrenament a partir del perfil de l'usuari.
@@ -35,7 +66,8 @@ public class WorkoutGenerator {
 
         for (Exercise exercise : catalog.getExercises()) {
             if (exercise.getLevel().ordinal() <= profile.getLevel().ordinal() && isEquipmentCompatible(profile.getEquipment(), exercise.getEquipment())) {
-                session.addExercise(exercise);
+            	Exercise adaptedExercise = adaptExercise(exercise, profile.getGoal());
+            	session.addExercise(adaptedExercise);
             }
         }
 

@@ -43,7 +43,7 @@ class WorkoutGeneratorTest {
 
         WorkoutPlan plan = generator.generateWorkout(profile);
 
-        assertTrue(plan.getSessions().get(0).getExercises().contains(flexions));
+        assertEquals("Flexions", plan.getSessions().get(0).getExercises().get(0).getName());
     }
     
     /**
@@ -65,8 +65,8 @@ class WorkoutGeneratorTest {
         WorkoutGenerator generator = new WorkoutGenerator(catalog);
         WorkoutPlan plan = generator.generateWorkout(profile);
 
-        assertTrue(plan.getSessions().get(0).getExercises().contains(flexions));
-        assertFalse(plan.getSessions().get(0).getExercises().contains(dominades));
+        assertTrue(plan.getSessions().get(0).getExercises().stream().anyMatch(e -> e.getName().equals("Flexions")));
+        assertFalse(plan.getSessions().get(0).getExercises().stream().anyMatch(e -> e.getName().equals("Dominades")));
     }
     
     /**
@@ -88,8 +88,8 @@ class WorkoutGeneratorTest {
         WorkoutGenerator generator = new WorkoutGenerator(catalog);
         WorkoutPlan plan = generator.generateWorkout(profile);
 
-        assertTrue(plan.getSessions().get(0).getExercises().contains(flexions));
-        assertFalse(plan.getSessions().get(0).getExercises().contains(pressBanca));
+        assertTrue(plan.getSessions().get(0).getExercises().stream().anyMatch(e -> e.getName().equals("Flexions")));
+        assertFalse(plan.getSessions().get(0).getExercises().stream().anyMatch(e -> e.getName().equals("Press banca")));
     }
     
     /**
