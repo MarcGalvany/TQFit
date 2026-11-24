@@ -308,35 +308,91 @@ class WorkoutGeneratorTest {
 	}
 	
 
-/**
- * Comprova que es poden omplir tres sessions amb dos grups musculars,
- * repetint un grup només quan no és en dies consecutius.
- */
-@Test
-void hauriaDOmplirTresSessionsAmbDosGrupsMusculars() {
-    ExerciseCatalog catalog = new ExerciseCatalog();
+	/**
+	 * Comprova que es poden omplir tres sessions amb dos grups musculars,
+	 * repetint un grup només quan no és en dies consecutius.
+	 */
+	@Test
+	void hauriaDOmplirTresSessionsAmbDosGrupsMusculars() {
+	    ExerciseCatalog catalog = new ExerciseCatalog();
+	
+	    catalog.addExercise(new Exercise("Flexions", "Pit", 3, 12, Level.BEGINNER, Equipment.NO_EQUIPMENT));
+	    catalog.addExercise(new Exercise("Dominades", "Esquena", 3, 8, Level.BEGINNER, Equipment.NO_EQUIPMENT));
+	
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 3, 60, Equipment.NO_EQUIPMENT);
+	
+	    WorkoutGenerator generator = new WorkoutGenerator(catalog);
+	    WorkoutPlan plan = generator.generateWorkout(profile);
+	
+	    assertEquals(3, plan.getSessions().size());
+	
+	    for (WorkoutSession session : plan.getSessions()) {
+	        assertFalse(session.getExercises().isEmpty());
+	    }
+	
+	    String firstGroup = plan.getSessions().get(0).getExercises().get(0).getMuscleGroup();
+	    String secondGroup = plan.getSessions().get(1).getExercises().get(0).getMuscleGroup();
+	    String thirdGroup = plan.getSessions().get(2).getExercises().get(0).getMuscleGroup();
+	
+	    assertNotEquals(firstGroup, secondGroup);
+	    assertNotEquals(secondGroup, thirdGroup);
+	}
+	
 
-    catalog.addExercise(new Exercise("Flexions", "Pit", 3, 12, Level.BEGINNER, Equipment.NO_EQUIPMENT));
-    catalog.addExercise(new Exercise("Dominades", "Esquena", 3, 8, Level.BEGINNER, Equipment.NO_EQUIPMENT));
+	/**
+	 * Comprova que un usuari amb accés a gimnàs pot fer exercicis
+	 * que requereixen aquest material.
+	 */
+	@Test
+	void hauriaDePermetreExercicisDeGimnasAmbMaterialGym() {
+	    ExerciseCatalog catalog = new ExerciseCatalog();
+	    catalog.addExercise(new Exercise("Press banca", "Pit", 3, 10, Level.BEGINNER, Equipment.GYM));
+	
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.HYPERTROPHY, 1, 60, Equipment.GYM);
+	
+	    WorkoutGenerator generator = new WorkoutGenerator(catalog);
+	    WorkoutPlan plan = generator.generateWorkout(profile);
+	
+	    assertFalse(plan.getSessions().get(0).getExercises().isEmpty());
+	}
+	
 
-    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 3, 60, Equipment.NO_EQUIPMENT);
+	/**
+	 * Comprova que un usuari amb equipament HOME no pot fer
+	 * exercicis que requereixen material de gimnàs.
+	 */
+	@Test
+	void hauriaDeRebutjarExercicisDeGimnasAmbMaterialHome() {
+	    ExerciseCatalog catalog = new ExerciseCatalog();
+	    catalog.addExercise(new Exercise("Press banca", "Pit", 3, 10, Level.BEGINNER, Equipment.GYM));
+	
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.HYPERTROPHY, 1, 60, Equipment.HOME);
+	
+	    WorkoutGenerator generator = new WorkoutGenerator(catalog);
+	
+	    assertThrows(IllegalStateException.class, () -> generator.generateWorkout(profile));
+	}
+	
 
-    WorkoutGenerator generator = new WorkoutGenerator(catalog);
-    WorkoutPlan plan = generator.generateWorkout(profile);
+	/**
+	 * Comprova que un usuari amb equipament HOME pot fer
+	 * exercicis que requereixen material HOME.
+	 */
+	@Test
+	void hauriaDePermetreExercicisAmbMaterialHome() {
+	    ExerciseCatalog catalog = new ExerciseCatalog();
+	    catalog.addExercise(new Exercise("Flexions", "Pit", 3, 12, Level.BEGINNER, Equipment.HOME));
+	
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.HYPERTROPHY, 1, 60, Equipment.HOME);
+	
+	    WorkoutGenerator generator = new WorkoutGenerator(catalog);
+	    WorkoutPlan plan = generator.generateWorkout(profile);
+	
+	    assertFalse(plan.getSessions().get(0).getExercises().isEmpty());
+	}
 
-    assertEquals(3, plan.getSessions().size());
 
-    for (WorkoutSession session : plan.getSessions()) {
-        assertFalse(session.getExercises().isEmpty());
-    }
 
-    String firstGroup = plan.getSessions().get(0).getExercises().get(0).getMuscleGroup();
-    String secondGroup = plan.getSessions().get(1).getExercises().get(0).getMuscleGroup();
-    String thirdGroup = plan.getSessions().get(2).getExercises().get(0).getMuscleGroup();
-
-    assertNotEquals(firstGroup, secondGroup);
-    assertNotEquals(secondGroup, thirdGroup);
-}
 
 
 
