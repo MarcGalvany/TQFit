@@ -8,6 +8,9 @@ public class WorkoutGenerator {
     private ExerciseCatalog catalog;
 
     public WorkoutGenerator(ExerciseCatalog catalog) {
+        if (catalog == null) {
+            throw new IllegalArgumentException("El catàleg no pot ser nul");
+        }
         this.catalog = catalog;
     }
     
