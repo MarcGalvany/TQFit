@@ -68,4 +68,27 @@ class WorkoutGeneratorTest {
         assertTrue(plan.getSessions().get(0).getExercises().contains(flexions));
         assertFalse(plan.getSessions().get(0).getExercises().contains(dominades));
     }
+    
+    /**
+     * Comprova que el generador exclou els exercicis que requereixen
+     * material no disponible per a l'usuari.
+     */
+    @Test
+    void hauriaDeFiltrarExercicisPerMaterial() {
+        ExerciseCatalog catalog = new ExerciseCatalog();
+
+        Exercise flexions = new Exercise("Flexions", "Pit", 3, 12, Level.BEGINNER, Equipment.NO_EQUIPMENT);
+        Exercise pressBanca = new Exercise("Press banca", "Pit", 3, 10, Level.BEGINNER, Equipment.GYM);
+
+        catalog.addExercise(flexions);
+        catalog.addExercise(pressBanca);
+
+        UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 1, 60, Equipment.NO_EQUIPMENT);
+
+        WorkoutGenerator generator = new WorkoutGenerator(catalog);
+        WorkoutPlan plan = generator.generateWorkout(profile);
+
+        assertTrue(plan.getSessions().get(0).getExercises().contains(flexions));
+        assertFalse(plan.getSessions().get(0).getExercises().contains(pressBanca));
+    }
 }
