@@ -275,4 +275,14 @@ class WorkoutGeneratorTest {
                 plan.getSessions().get(0).getExercises().get(0).getMuscleGroup(),
                 plan.getSessions().get(1).getExercises().get(0).getMuscleGroup());
     }
+    
+
+	/**
+	 * Comprova que el generador rebutja un catàleg nul.
+	 */
+	@Test
+	void hauriaDeRebutjarCatalegNull() {
+	    assertThrows(IllegalArgumentException.class, () -> new WorkoutGenerator(null));
+	}
+
 }
