@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
+import model.UserProfile;
 import model.Equipment;
 import model.Goal;
 import model.Level;
@@ -55,6 +56,24 @@ class WorkoutControllerTest {
         
         assertEquals("No s'ha pogut generar una rutina", view.getShownError());
         assertNull(view.getShownPlan());
+    }
+    
+ // Expectation sobre el mock: el controlador ha de construir el perfil amb les dades exactes rebudes de la vista i passar-lo al generador.
+    @Test
+    void hauriaDePassarElPerfilCorrecteAlGenerador() {
+        MockWorkoutGenerator generator = new MockWorkoutGenerator(new WorkoutPlan());
+        MockWorkoutView view = new MockWorkoutView();
+        WorkoutController controller = new WorkoutController(generator, view);
+        
+        controller.generateRoutine(30, Level.ADVANCED,Goal.HYPERTROPHY, 5, 90, Equipment.HOME);
+        
+        UserProfile profile = generator.getReceivedProfile();
+        assertEquals(30, profile.getAge());
+        assertEquals(Level.ADVANCED, profile.getLevel());
+        assertEquals(Goal.HYPERTROPHY, profile.getGoal());
+        assertEquals(5, profile.getTrainingDays());
+        assertEquals(90, profile.getSessionDuration());
+        assertEquals(Equipment.HOME, profile.getEquipment());
     }
 
 }
