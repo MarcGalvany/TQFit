@@ -17,4 +17,19 @@ class WorkoutPlanTest {
         assertNotNull(plan);
         assertTrue(plan.getSessions().isEmpty());
     }
+    
+    /**
+     * Comprova que es pot afegir una sessió a un dia concret
+     * de la setmana i que queda correctament emmagatzemada.
+     */
+    @Test
+    void hauriaDeAfegirSessioAUnDia() {
+        WorkoutPlan plan = new WorkoutPlan();
+        WorkoutSession session = new WorkoutSession(60);
+
+        plan.addSession(DayOfWeek.MONDAY, session);
+
+        assertEquals(1, plan.getSessions().size());
+        assertSame(session, plan.getSessions().get(0));
+    }
 }
