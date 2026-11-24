@@ -40,5 +40,21 @@ class WorkoutControllerTest {
         assertNull(view.getShownPlan());       // no s'ha mostrat cap rutina
         
     }
+    
+    // Cas de fracàs del model: el generador no pot crear una rutina vàlida
+    // (IllegalStateException). El controlador ha d'informar del fracàs a la vista.
+    // Mock object: MockWorkoutGenerator configurat per llançar l'excepció.
+    @Test
+    void hauriaDeMostrarErrorSiNoEsPotGenerarLaRutina() {
+    	MockWorkoutGenerator generator = new MockWorkoutGenerator(
+                new IllegalStateException("No s'ha pogut generar una rutina"));  // error a la rutina
+        MockWorkoutView view = new MockWorkoutView();
+        WorkoutController controller = new WorkoutController(generator, view);
+        
+        controller.generateRoutine(22, Level.BEGINNER, Goal.STRENGTH, 3, 60, Equipment.GYM);
+        
+        assertEquals("No s'ha pogut generar una rutina", view.getShownError());
+        assertNull(view.getShownPlan());
+    }
 
 }
