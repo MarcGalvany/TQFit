@@ -67,6 +67,7 @@ public class WorkoutGenerator {
      */
 
 
+
 	public WorkoutPlan generateWorkout(UserProfile profile) {
 	    if (profile == null) {
 	        throw new IllegalArgumentException("El perfil d'usuari no pot ser nul");
@@ -103,13 +104,17 @@ public class WorkoutGenerator {
 	        for (Exercise exercise : compatibleExercises) {
 	            int groupIndex = muscleGroups.indexOf(exercise.getMuscleGroup());
 	
-	            if (groupIndex % profile.getTrainingDays() != i) {
-	                continue;
+	            boolean assignedToDay;
+	
+	            if (muscleGroups.size() >= profile.getTrainingDays()) {
+	                assignedToDay = groupIndex % profile.getTrainingDays() == i;
+	            } else {
+	                assignedToDay = muscleGroups.get(i % muscleGroups.size()).equals(exercise.getMuscleGroup());
 	            }
 	
 	            boolean muscleAvailable = !previousMuscleGroups.contains(exercise.getMuscleGroup());
 	
-	            if (muscleAvailable) {
+	            if (assignedToDay && muscleAvailable) {
 	                Exercise adaptedExercise = adaptExercise(exercise, profile.getGoal());
 	
 	                if (session.getTotalDuration() + adaptedExercise.getSets() * 2 <= profile.getSessionDuration()) {
@@ -130,6 +135,7 @@ public class WorkoutGenerator {
 	
 	    return plan;
 	}
+
 
 
 }
