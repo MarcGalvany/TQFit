@@ -306,6 +306,38 @@ class WorkoutGeneratorTest {
 	    assertFalse(plan.getSessions().get(0).getExercises().isEmpty());
 	    assertFalse(plan.getSessions().get(1).getExercises().isEmpty());
 	}
+	
+
+/**
+ * Comprova que es poden omplir tres sessions amb dos grups musculars,
+ * repetint un grup només quan no és en dies consecutius.
+ */
+@Test
+void hauriaDOmplirTresSessionsAmbDosGrupsMusculars() {
+    ExerciseCatalog catalog = new ExerciseCatalog();
+
+    catalog.addExercise(new Exercise("Flexions", "Pit", 3, 12, Level.BEGINNER, Equipment.NO_EQUIPMENT));
+    catalog.addExercise(new Exercise("Dominades", "Esquena", 3, 8, Level.BEGINNER, Equipment.NO_EQUIPMENT));
+
+    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 3, 60, Equipment.NO_EQUIPMENT);
+
+    WorkoutGenerator generator = new WorkoutGenerator(catalog);
+    WorkoutPlan plan = generator.generateWorkout(profile);
+
+    assertEquals(3, plan.getSessions().size());
+
+    for (WorkoutSession session : plan.getSessions()) {
+        assertFalse(session.getExercises().isEmpty());
+    }
+
+    String firstGroup = plan.getSessions().get(0).getExercises().get(0).getMuscleGroup();
+    String secondGroup = plan.getSessions().get(1).getExercises().get(0).getMuscleGroup();
+    String thirdGroup = plan.getSessions().get(2).getExercises().get(0).getMuscleGroup();
+
+    assertNotEquals(firstGroup, secondGroup);
+    assertNotEquals(secondGroup, thirdGroup);
+}
+
 
 
 }
