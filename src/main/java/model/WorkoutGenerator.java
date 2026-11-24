@@ -20,7 +20,9 @@ public class WorkoutGenerator {
         WorkoutSession session = new WorkoutSession(profile.getSessionDuration());
 
         for (Exercise exercise : catalog.getExercises()) {
-            session.addExercise(exercise);
+            if (exercise.getLevel().ordinal() <= profile.getLevel().ordinal()) {
+                session.addExercise(exercise);
+            }
         }
 
         plan.addSession(DayOfWeek.MONDAY, session);
