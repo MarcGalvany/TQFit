@@ -72,4 +72,25 @@ class WorkoutPlanTest {
         assertThrows(IllegalArgumentException.class,
                 () -> plan.addSession(null, session));
     }
+    
+    /**
+     * Comprova que la rutina conserva totes les sessions
+     * afegides en diferents dies de la setmana.
+     */
+    @Test
+    void hauriaDeRetornarTotesLesSessions() {
+        WorkoutPlan plan = new WorkoutPlan();
+        WorkoutSession dilluns = new WorkoutSession(60);
+        WorkoutSession dimecres = new WorkoutSession(45);
+        WorkoutSession divendres = new WorkoutSession(90);
+
+        plan.addSession(DayOfWeek.MONDAY, dilluns);
+        plan.addSession(DayOfWeek.WEDNESDAY, dimecres);
+        plan.addSession(DayOfWeek.FRIDAY, divendres);
+
+        assertEquals(3, plan.getSessions().size());
+        assertTrue(plan.getSessions().contains(dilluns));
+        assertTrue(plan.getSessions().contains(dimecres));
+        assertTrue(plan.getSessions().contains(divendres));
+    }
 }
