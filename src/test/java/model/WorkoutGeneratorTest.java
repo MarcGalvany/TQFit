@@ -111,4 +111,64 @@ class WorkoutGeneratorTest {
         assertEquals(4, generatedExercise.getSets());
         assertEquals(5, generatedExercise.getRepetitions());
     }
+    
+    /**
+     * Comprova que els exercicis generats per a un objectiu d'hipertrofia
+     * tenen 3 sèries i 10 repeticions.
+     */
+    @Test
+    void hauriaDAdaptarExercicisPerObjectiuHipertrofia() {
+        ExerciseCatalog catalog = new ExerciseCatalog();
+        catalog.addExercise(new Exercise("Flexions", "Pit", 3, 12, Level.BEGINNER, Equipment.NO_EQUIPMENT));
+
+        UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.HYPERTROPHY, 1, 60, Equipment.NO_EQUIPMENT);
+
+        WorkoutGenerator generator = new WorkoutGenerator(catalog);
+        WorkoutPlan plan = generator.generateWorkout(profile);
+
+        Exercise generatedExercise = plan.getSessions().get(0).getExercises().get(0);
+
+        assertEquals(3, generatedExercise.getSets());
+        assertEquals(10, generatedExercise.getRepetitions());
+    }
+    
+    /**
+     * Comprova que els exercicis generats per a un objectiu de resistència
+     * tenen 3 sèries i 18 repeticions.
+     */
+    @Test
+    void hauriaDAdaptarExercicisPerObjectiuResistencia() {
+        ExerciseCatalog catalog = new ExerciseCatalog();
+        catalog.addExercise(new Exercise("Flexions", "Pit", 3, 12, Level.BEGINNER, Equipment.NO_EQUIPMENT));
+
+        UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.ENDURANCE, 1, 60, Equipment.NO_EQUIPMENT);
+
+        WorkoutGenerator generator = new WorkoutGenerator(catalog);
+        WorkoutPlan plan = generator.generateWorkout(profile);
+
+        Exercise generatedExercise = plan.getSessions().get(0).getExercises().get(0);
+
+        assertEquals(3, generatedExercise.getSets());
+        assertEquals(18, generatedExercise.getRepetitions());
+    }
+    
+    /**
+     * Comprova que els exercicis generats per a un objectiu de pèrdua de pes
+     * tenen 3 sèries i 15 repeticions.
+     */
+    @Test
+    void hauriaDAdaptarExercicisPerObjectiuPerduaPes() {
+        ExerciseCatalog catalog = new ExerciseCatalog();
+        catalog.addExercise(new Exercise("Flexions", "Pit", 3, 12, Level.BEGINNER, Equipment.NO_EQUIPMENT));
+
+        UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.WEIGHT_LOSS, 1, 60, Equipment.NO_EQUIPMENT);
+
+        WorkoutGenerator generator = new WorkoutGenerator(catalog);
+        WorkoutPlan plan = generator.generateWorkout(profile);
+
+        Exercise generatedExercise = plan.getSessions().get(0).getExercises().get(0);
+
+        assertEquals(3, generatedExercise.getSets());
+        assertEquals(15, generatedExercise.getRepetitions());
+    }
 }
