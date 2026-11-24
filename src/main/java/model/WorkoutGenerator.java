@@ -1,5 +1,8 @@
 package model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class WorkoutGenerator {
 
     private ExerciseCatalog catalog;
@@ -62,18 +65,26 @@ public class WorkoutGenerator {
     public WorkoutPlan generateWorkout(UserProfile profile) {
         WorkoutPlan plan = new WorkoutPlan();
         DayOfWeek[] days = DayOfWeek.values();
+        List<String> previousMuscleGroups = new ArrayList<>();
 
         for (int i = 0; i < profile.getTrainingDays(); i++) {
             WorkoutSession session = new WorkoutSession(profile.getSessionDuration());
+            List<String> currentMuscleGroups = new ArrayList<>();
 
             for (Exercise exercise : catalog.getExercises()) {
-                if (exercise.getLevel().ordinal() <= profile.getLevel().ordinal() && isEquipmentCompatible(profile.getEquipment(), exercise.getEquipment())) {
+                boolean compatibleLevel = exercise.getLevel().ordinal() <= profile.getLevel().ordinal();
+                boolean compatibleEquipment = isEquipmentCompatible(profile.getEquipment(), exercise.getEquipment());
+                boolean muscleAvailable = !previousMuscleGroups.contains(exercise.getMuscleGroup());
+
+                if (compatibleLevel && compatibleEquipment && muscleAvailable) {
                     Exercise adaptedExercise = adaptExercise(exercise, profile.getGoal());
                     session.addExercise(adaptedExercise);
+                    currentMuscleGroups.add(exercise.getMuscleGroup());
                 }
             }
 
             plan.addSession(days[i], session);
+            previousMuscleGroups = currentMuscleGroups;
         }
 
         return plan;

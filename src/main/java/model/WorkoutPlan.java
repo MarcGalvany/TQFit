@@ -1,6 +1,6 @@
 package model;
 
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
@@ -9,7 +9,7 @@ public class WorkoutPlan {
     private Map<DayOfWeek, WorkoutSession> sessions;
 
     public WorkoutPlan() {
-        this.sessions = new HashMap<>();
+    	this.sessions = new EnumMap<>(DayOfWeek.class);
     }
 
     /**
