@@ -60,4 +60,16 @@ class WorkoutPlanTest {
         assertThrows(IllegalArgumentException.class,
                 () -> plan.addSession(DayOfWeek.MONDAY, null));
     }
+    
+    /**
+     * Comprova que no es pot assignar una sessió a un dia nul.
+     */
+    @Test
+    void hauriaDeRebutjarDiaNull() {
+        WorkoutPlan plan = new WorkoutPlan();
+        WorkoutSession session = new WorkoutSession(60);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> plan.addSession(null, session));
+    }
 }
