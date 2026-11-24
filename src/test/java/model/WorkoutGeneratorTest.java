@@ -232,9 +232,9 @@ class WorkoutGeneratorTest {
     @Test
     void hauriaDeRebutjarCatalegSenseExercicisCompatibles() {
         ExerciseCatalog catalog = new ExerciseCatalog();
-        catalog.addExercise(new Exercise("Flexions", "Pit", 3, 12, Level.BEGINNER, Equipment.NO_EQUIPMENT));
+        catalog.addExercise(new Exercise("Dominades", "Esquena", 3, 12, Level.ADVANCED, Equipment.GYM));
 
-        UserProfile profile = new UserProfile(22, Level.ADVANCED, Goal.STRENGTH, 1, 60, Equipment.GYM);
+        UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 1, 60, Equipment.NO_EQUIPMENT);
 
         WorkoutGenerator generator = new WorkoutGenerator(catalog);
 

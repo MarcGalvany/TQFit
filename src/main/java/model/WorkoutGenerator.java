@@ -66,6 +66,7 @@ public class WorkoutGenerator {
         WorkoutPlan plan = new WorkoutPlan();
         DayOfWeek[] days = DayOfWeek.values();
         List<String> previousMuscleGroups = new ArrayList<>();
+        boolean hasExercises = false;
 
         for (int i = 0; i < profile.getTrainingDays(); i++) {
             WorkoutSession session = new WorkoutSession(profile.getSessionDuration());
@@ -78,15 +79,21 @@ public class WorkoutGenerator {
 
                 if (compatibleLevel && compatibleEquipment && muscleAvailable) {
                     Exercise adaptedExercise = adaptExercise(exercise, profile.getGoal());
+
                     if (session.getTotalDuration() + adaptedExercise.getSets() * 2 <= profile.getSessionDuration()) {
                         session.addExercise(adaptedExercise);
+                        currentMuscleGroups.add(exercise.getMuscleGroup());
+                        hasExercises = true;
                     }
-                    currentMuscleGroups.add(exercise.getMuscleGroup());
                 }
             }
 
             plan.addSession(days[i], session);
             previousMuscleGroups = currentMuscleGroups;
+        }
+
+        if (!hasExercises) {
+            throw new IllegalStateException("No s'ha pogut generar una rutina amb exercicis compatibles");
         }
 
         return plan;
