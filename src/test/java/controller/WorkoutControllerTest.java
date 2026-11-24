@@ -24,5 +24,21 @@ class WorkoutControllerTest {
 		controller.generateRoutine(22,Level.BEGINNER,Goal.STRENGTH,3,60,Equipment.GYM);
 		assertSame(plan, view.getShownPlan());
 	}
+	
+	// Partició invàlida: edat fora de rang (15 < 16) → el perfil no es pot crear.
+    // El controlador no ha de petar: ha de dir a la vista que mostri un error
+    // i no ha de mostrar cap rutina.
+    @Test
+    void hauriaDeMostrarErrorSiLesDadesSonInvalides() {
+        MockWorkoutGenerator generator = new MockWorkoutGenerator(new WorkoutPlan());
+        MockWorkoutView view = new MockWorkoutView();
+        WorkoutController controller = new WorkoutController(generator, view);
+
+        controller.generateRoutine(15, Level.BEGINNER, Goal.STRENGTH, 3, 60, Equipment.GYM);
+
+        assertNotNull(view.getShownError());   // s'ha mostrat un error
+        assertNull(view.getShownPlan());       // no s'ha mostrat cap rutina
+        
+    }
 
 }
