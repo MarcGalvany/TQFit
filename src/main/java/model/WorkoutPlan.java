@@ -19,6 +19,11 @@ public class WorkoutPlan {
      * @param session sessió d'entrenament
      */
     public void addSession(DayOfWeek day, WorkoutSession session) {
+        if (day == null) {
+            throw new IllegalArgumentException(
+                    "El dia de la setmana no pot ser nul");
+        }
+
         if (session == null) {
             throw new IllegalArgumentException(
                     "La sessió no pot ser nul·la");
