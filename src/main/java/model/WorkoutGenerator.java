@@ -61,17 +61,20 @@ public class WorkoutGenerator {
      */
     public WorkoutPlan generateWorkout(UserProfile profile) {
         WorkoutPlan plan = new WorkoutPlan();
+        DayOfWeek[] days = DayOfWeek.values();
 
-        WorkoutSession session = new WorkoutSession(profile.getSessionDuration());
+        for (int i = 0; i < profile.getTrainingDays(); i++) {
+            WorkoutSession session = new WorkoutSession(profile.getSessionDuration());
 
-        for (Exercise exercise : catalog.getExercises()) {
-            if (exercise.getLevel().ordinal() <= profile.getLevel().ordinal() && isEquipmentCompatible(profile.getEquipment(), exercise.getEquipment())) {
-            	Exercise adaptedExercise = adaptExercise(exercise, profile.getGoal());
-            	session.addExercise(adaptedExercise);
+            for (Exercise exercise : catalog.getExercises()) {
+                if (exercise.getLevel().ordinal() <= profile.getLevel().ordinal() && isEquipmentCompatible(profile.getEquipment(), exercise.getEquipment())) {
+                    Exercise adaptedExercise = adaptExercise(exercise, profile.getGoal());
+                    session.addExercise(adaptedExercise);
+                }
             }
-        }
 
-        plan.addSession(DayOfWeek.MONDAY, session);
+            plan.addSession(days[i], session);
+        }
 
         return plan;
     }
