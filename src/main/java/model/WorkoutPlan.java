@@ -19,6 +19,11 @@ public class WorkoutPlan {
      * @param session sessió d'entrenament
      */
     public void addSession(DayOfWeek day, WorkoutSession session) {
+        if (session == null) {
+            throw new IllegalArgumentException(
+                    "La sessió no pot ser nul·la");
+        }
+
         if (sessions.containsKey(day)) {
             throw new IllegalArgumentException(
                     "Ja existeix una sessió per a aquest dia");
