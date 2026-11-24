@@ -45,4 +45,27 @@ class WorkoutGeneratorTest {
 
         assertTrue(plan.getSessions().get(0).getExercises().contains(flexions));
     }
+    
+    /**
+     * Comprova que el generador exclou els exercicis amb un nivell
+     * superior al nivell de l'usuari.
+     */
+    @Test
+    void hauriaDeFiltrarExercicisPerNivell() {
+        ExerciseCatalog catalog = new ExerciseCatalog();
+
+        Exercise flexions = new Exercise("Flexions", "Pit", 3, 12, Level.BEGINNER, Equipment.NO_EQUIPMENT);
+        Exercise dominades = new Exercise("Dominades", "Esquena", 3, 8, Level.ADVANCED, Equipment.NO_EQUIPMENT);
+
+        catalog.addExercise(flexions);
+        catalog.addExercise(dominades);
+
+        UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 1, 60, Equipment.NO_EQUIPMENT);
+
+        WorkoutGenerator generator = new WorkoutGenerator(catalog);
+        WorkoutPlan plan = generator.generateWorkout(profile);
+
+        assertTrue(plan.getSessions().get(0).getExercises().contains(flexions));
+        assertFalse(plan.getSessions().get(0).getExercises().contains(dominades));
+    }
 }
