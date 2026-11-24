@@ -35,7 +35,10 @@ public class WorkoutController {
 			UserProfile profile = new UserProfile(age,level,goal,trainingDays,sessionDuration, equipment);
 			WorkoutPlan plan = generator.generateWorkout(profile);
 			view.showWorkoutPlan(plan);
-		}catch (IllegalArgumentException e){
+		}catch (IllegalArgumentException | IllegalStateException e){
+			// IllegalArgumentException: dades del perfil no vàlides.
+            // IllegalStateException: el model no pot generar una rutina vàlida.
+            // hauriaDeMostrarErrorSiNoEsPotGenerarLaRutina()
 			view.showError(e.getMessage());
 		}
 	}
