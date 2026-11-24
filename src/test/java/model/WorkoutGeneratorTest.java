@@ -240,4 +240,15 @@ class WorkoutGeneratorTest {
 
         assertThrows(IllegalStateException.class, () -> generator.generateWorkout(profile));
     }
+    
+    /**
+     * Comprova que el generador rebutja un perfil d'usuari nul.
+     */
+    @Test
+    void hauriaDeRebutjarPerfilNull() {
+        ExerciseCatalog catalog = new ExerciseCatalog();
+        WorkoutGenerator generator = new WorkoutGenerator(catalog);
+
+        assertThrows(IllegalArgumentException.class, () -> generator.generateWorkout(null));
+    }
 }
