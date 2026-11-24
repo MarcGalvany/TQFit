@@ -50,9 +50,13 @@ public class WorkoutSession {
         exercises.add(exercise);
     }
 
-    // Retorna els exercicis de la sessió.
+    /**
+     * Retorna una còpia no modificable de la llista d'exercicis de la sessió.
+     *
+     * @return llista no modificable d'exercicis
+     */
     public List<Exercise> getExercises() {
-        return exercises;
+        return List.copyOf(exercises);
     }
     
     // Retorna la durada total de la sessió en minuts: suma de sèries * MINUTS_PER_SERIE.
