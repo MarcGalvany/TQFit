@@ -91,4 +91,24 @@ class WorkoutGeneratorTest {
         assertTrue(plan.getSessions().get(0).getExercises().contains(flexions));
         assertFalse(plan.getSessions().get(0).getExercises().contains(pressBanca));
     }
+    
+    /**
+     * Comprova que els exercicis generats per a un objectiu de força
+     * tenen 4 sèries i 5 repeticions.
+     */
+    @Test
+    void hauriaDAdaptarExercicisPerObjectiuForca() {
+        ExerciseCatalog catalog = new ExerciseCatalog();
+        catalog.addExercise(new Exercise("Flexions", "Pit", 3, 12, Level.BEGINNER, Equipment.NO_EQUIPMENT));
+
+        UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 1, 60, Equipment.NO_EQUIPMENT);
+
+        WorkoutGenerator generator = new WorkoutGenerator(catalog);
+        WorkoutPlan plan = generator.generateWorkout(profile);
+
+        Exercise generatedExercise = plan.getSessions().get(0).getExercises().get(0);
+
+        assertEquals(4, generatedExercise.getSets());
+        assertEquals(5, generatedExercise.getRepetitions());
+    }
 }
