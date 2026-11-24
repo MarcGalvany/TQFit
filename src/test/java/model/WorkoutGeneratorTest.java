@@ -284,5 +284,28 @@ class WorkoutGeneratorTest {
 	void hauriaDeRebutjarCatalegNull() {
 	    assertThrows(IllegalArgumentException.class, () -> new WorkoutGenerator(null));
 	}
+	
+	
+	/**
+	 * Comprova que el generador reparteix els grups musculars
+	 * encara que hi hagi diversos exercicis del mateix grup.
+	 */
+	@Test
+	void hauriaDeRepartirExercicisEncaraQueHiHagiGrupsRepetitsAlCataleg() {
+	    ExerciseCatalog catalog = new ExerciseCatalog();
+	
+	    catalog.addExercise(new Exercise("Flexions", "Pit", 3, 12, Level.BEGINNER, Equipment.NO_EQUIPMENT));
+	    catalog.addExercise(new Exercise("Press", "Pit", 3, 10, Level.BEGINNER, Equipment.NO_EQUIPMENT));
+	    catalog.addExercise(new Exercise("Dominades", "Esquena", 3, 8, Level.BEGINNER, Equipment.NO_EQUIPMENT));
+	
+	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 2, 60, Equipment.NO_EQUIPMENT);
+	
+	    WorkoutGenerator generator = new WorkoutGenerator(catalog);
+	    WorkoutPlan plan = generator.generateWorkout(profile);
+	
+	    assertFalse(plan.getSessions().get(0).getExercises().isEmpty());
+	    assertFalse(plan.getSessions().get(1).getExercises().isEmpty());
+	}
+
 
 }
