@@ -1,17 +1,33 @@
 package model;
 
-import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class WorkoutPlan {
 
-    private List<WorkoutSession> sessions;
+    private Map<DayOfWeek, WorkoutSession> sessions;
 
     public WorkoutPlan() {
-        this.sessions = new ArrayList<>();
+        this.sessions = new HashMap<>();
     }
 
+    /**
+     * Afegeix una sessió d'entrenament a un dia concret de la setmana.
+     *
+     * @param day dia de la setmana
+     * @param session sessió d'entrenament
+     */
+    public void addSession(DayOfWeek day, WorkoutSession session) {
+        sessions.put(day, session);
+    }
+
+    /**
+     * Retorna les sessions de la rutina.
+     *
+     * @return llista de sessions
+     */
     public List<WorkoutSession> getSessions() {
-        return List.copyOf(sessions);
+        return List.copyOf(sessions.values());
     }
 }
