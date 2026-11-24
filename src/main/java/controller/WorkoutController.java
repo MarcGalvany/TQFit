@@ -27,10 +27,17 @@ public class WorkoutController {
 	
 	// Genera una rutina amb les dades de l'usuari i la mostra a la vista.
     // hauriaDeMostrarLaRutinaGenerada()
+	// Si les dades no són vàlides, mostra l'error a la vista en lloc de llançar l'excepció.
+    // hauriaDeMostrarErrorSiLesDadesSonInvalides()
 	public void generateRoutine(int age,Level level,Goal goal, int trainingDays, int sessionDuration, Equipment equipment) {
-		UserProfile profile = new UserProfile(age,level,goal,trainingDays,sessionDuration, equipment);
-		WorkoutPlan plan = generator.generateWorkout(profile);
-		view.showWorkoutPlan(plan);
+		
+		try {
+			UserProfile profile = new UserProfile(age,level,goal,trainingDays,sessionDuration, equipment);
+			WorkoutPlan plan = generator.generateWorkout(profile);
+			view.showWorkoutPlan(plan);
+		}catch (IllegalArgumentException e){
+			view.showError(e.getMessage());
+		}
 	}
 
 }
