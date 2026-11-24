@@ -114,4 +114,18 @@ class WorkoutSessionTest {
     void hauriaDePermetreDuradaMaximaAlsLimits(int maxDuration) {
         assertDoesNotThrow(() -> new WorkoutSession(maxDuration));
     }
+    
+    
+    // Comprova que la llista d'exercicis retornada per la sessió no es pot modificar directament des de fora de la classe.
+    @Test
+    void hauriaDeRetornarLlistaNoModificable() {
+        WorkoutSession session = new WorkoutSession(60);
+        Exercise exercise = new Exercise("Sentadilla", "Cames", 3, 12);
+
+        session.addExercise(exercise);
+
+        assertThrows(UnsupportedOperationException.class,
+                () -> session.getExercises().add(
+                        new Exercise("Flexions", "Pit", 3, 10)));
+    }
 }
