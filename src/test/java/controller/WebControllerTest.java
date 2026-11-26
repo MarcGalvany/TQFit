@@ -22,8 +22,12 @@ import model.Equipment;
 import model.Goal;
 import model.Level;
 
+import org.springframework.context.annotation.Import;
+import com.tqfit.WorkoutConfig;
+
 @WebMvcTest(controllers = WebController.class)
 @ContextConfiguration(classes = TqfitApplication.class)
+@Import(WorkoutConfig.class)
 class WebControllerTest {
 
     @Autowired
