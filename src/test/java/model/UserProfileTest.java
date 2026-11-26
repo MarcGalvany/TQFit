@@ -1,6 +1,8 @@
 package model;
 
 import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import org.junit.jupiter.api.Test;
 
@@ -234,6 +236,16 @@ class UserProfileTest {
 	    assertThrows(IllegalArgumentException.class,
 	            () -> new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 4, 60, null)); //valor null
 	} 
+	
+	/**
+	 * Data-driven: comprova diferents edats invàlides.
+	 */
+	@ParameterizedTest
+	@ValueSource(ints = {-1, 0, 15, 81, 100})
+	void hauriaDeRebutjarEdatsForaDeRang(int age) {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(age));
+	}
 	
 	
 }

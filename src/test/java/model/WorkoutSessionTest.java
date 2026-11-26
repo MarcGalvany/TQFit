@@ -20,7 +20,7 @@ class WorkoutSessionTest {
 
         assertEquals(1, session.getExercises().size());
         assertTrue(session.getExercises().contains(exercise));
-    }
+    } 
     
     // Partició invàlida: afegir un exercici null a la sessió.
     @Test

@@ -19,7 +19,7 @@ class ExerciseCatalogTest {
 
         assertEquals(1, catalog.getExercises().size());          // s'ha afegit un exercici
         assertTrue(catalog.getExercises().contains(exercise));   // és l'exercici afegit
-    }
+    } 
     
     // Partició invàlida: afegir un exercici null.
     // El catàleg ha de rebutjar-lo amb una IllegalArgumentException.

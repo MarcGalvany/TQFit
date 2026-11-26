@@ -52,7 +52,7 @@ class WorkoutPlanTest {
     /**
      * Comprova que no es pot afegir una sessió nul·la
      * a un dia de la setmana.
-     */
+     */ 
     @Test
     void hauriaDeRebutjarSessioNull() {
         WorkoutPlan plan = new WorkoutPlan();
