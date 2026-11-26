@@ -23,6 +23,6 @@ class WebControllerTest {
     void hauriaDeMostrarLaPaginaInicial() throws Exception {
         mockMvc.perform(get("/"))
             .andExpect(status().isOk())
-            .andExpect(view().name("index"));
+            .andExpect(view().name("home"));
     }
 }
