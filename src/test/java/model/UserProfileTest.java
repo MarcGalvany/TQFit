@@ -1,6 +1,9 @@
 package model;
 
 import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+
 
 import org.junit.jupiter.api.Test;
 
@@ -234,6 +237,68 @@ class UserProfileTest {
 	    assertThrows(IllegalArgumentException.class,
 	            () -> new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 4, 60, null)); //valor null
 	} 
+	
+	/**
+	 * Data-driven: comprova diferents edats invàlides.
+	 */
+	@ParameterizedTest
+	@ValueSource(ints = {-1, 0, 15, 81, 100})
+	void hauriaDeRebutjarEdatsForaDeRang(int age) {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(age));
+	}
+	
+	/**
+	 * Pairwise testing: prova 36 combinacions dels sis paràmetres
+	 * del constructor de UserProfile.
+	 */
+	@Test
+	void hauriaDeCrearPerfilsAmbCombinacionsPairwise() {
+	    assertNotNull(new UserProfile(16, Level.BEGINNER, Goal.STRENGTH, 1, 15, Equipment.NO_EQUIPMENT));
+	    assertNotNull(new UserProfile(16, Level.BEGINNER, Goal.HYPERTROPHY, 1, 15, Equipment.HOME));
+	    assertNotNull(new UserProfile(16, Level.BEGINNER, Goal.ENDURANCE, 1, 15, Equipment.GYM));
+	    assertNotNull(new UserProfile(16, Level.BEGINNER, Goal.WEIGHT_LOSS, 1, 15, Equipment.NO_EQUIPMENT));
+
+	    assertNotNull(new UserProfile(16, Level.INTERMEDIATE, Goal.STRENGTH, 3, 180, Equipment.NO_EQUIPMENT));
+	    assertNotNull(new UserProfile(16, Level.INTERMEDIATE, Goal.HYPERTROPHY, 3, 180, Equipment.HOME));
+	    assertNotNull(new UserProfile(16, Level.INTERMEDIATE, Goal.ENDURANCE, 3, 180, Equipment.GYM));
+	    assertNotNull(new UserProfile(16, Level.INTERMEDIATE, Goal.WEIGHT_LOSS, 3, 180, Equipment.NO_EQUIPMENT));
+
+	    assertNotNull(new UserProfile(16, Level.ADVANCED, Goal.STRENGTH, 7, 60, Equipment.NO_EQUIPMENT));
+	    assertNotNull(new UserProfile(16, Level.ADVANCED, Goal.HYPERTROPHY, 7, 60, Equipment.HOME));
+	    assertNotNull(new UserProfile(16, Level.ADVANCED, Goal.ENDURANCE, 7, 60, Equipment.GYM));
+	    assertNotNull(new UserProfile(16, Level.ADVANCED, Goal.WEIGHT_LOSS, 7, 60, Equipment.NO_EQUIPMENT));
+
+	    assertNotNull(new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 3, 60, Equipment.HOME));
+	    assertNotNull(new UserProfile(22, Level.BEGINNER, Goal.HYPERTROPHY, 3, 60, Equipment.GYM));
+	    assertNotNull(new UserProfile(22, Level.BEGINNER, Goal.ENDURANCE, 3, 60, Equipment.NO_EQUIPMENT));
+	    assertNotNull(new UserProfile(22, Level.BEGINNER, Goal.WEIGHT_LOSS, 3, 60, Equipment.HOME));
+
+	    assertNotNull(new UserProfile(22, Level.INTERMEDIATE, Goal.STRENGTH, 7, 15, Equipment.HOME));
+	    assertNotNull(new UserProfile(22, Level.INTERMEDIATE, Goal.HYPERTROPHY, 7, 15, Equipment.GYM));
+	    assertNotNull(new UserProfile(22, Level.INTERMEDIATE, Goal.ENDURANCE, 7, 15, Equipment.NO_EQUIPMENT));
+	    assertNotNull(new UserProfile(22, Level.INTERMEDIATE, Goal.WEIGHT_LOSS, 7, 15, Equipment.HOME));
+
+	    assertNotNull(new UserProfile(22, Level.ADVANCED, Goal.STRENGTH, 1, 180, Equipment.HOME));
+	    assertNotNull(new UserProfile(22, Level.ADVANCED, Goal.HYPERTROPHY, 1, 180, Equipment.GYM));
+	    assertNotNull(new UserProfile(22, Level.ADVANCED, Goal.ENDURANCE, 1, 180, Equipment.NO_EQUIPMENT));
+	    assertNotNull(new UserProfile(22, Level.ADVANCED, Goal.WEIGHT_LOSS, 1, 180, Equipment.HOME));
+
+	    assertNotNull(new UserProfile(80, Level.BEGINNER, Goal.STRENGTH, 7, 180, Equipment.GYM));
+	    assertNotNull(new UserProfile(80, Level.BEGINNER, Goal.HYPERTROPHY, 7, 180, Equipment.NO_EQUIPMENT));
+	    assertNotNull(new UserProfile(80, Level.BEGINNER, Goal.ENDURANCE, 7, 180, Equipment.HOME));
+	    assertNotNull(new UserProfile(80, Level.BEGINNER, Goal.WEIGHT_LOSS, 7, 180, Equipment.GYM));
+
+	    assertNotNull(new UserProfile(80, Level.INTERMEDIATE, Goal.STRENGTH, 1, 60, Equipment.GYM));
+	    assertNotNull(new UserProfile(80, Level.INTERMEDIATE, Goal.HYPERTROPHY, 1, 60, Equipment.NO_EQUIPMENT));
+	    assertNotNull(new UserProfile(80, Level.INTERMEDIATE, Goal.ENDURANCE, 1, 60, Equipment.HOME));
+	    assertNotNull(new UserProfile(80, Level.INTERMEDIATE, Goal.WEIGHT_LOSS, 1, 60, Equipment.GYM));
+
+	    assertNotNull(new UserProfile(80, Level.ADVANCED, Goal.STRENGTH, 3, 15, Equipment.GYM));
+	    assertNotNull(new UserProfile(80, Level.ADVANCED, Goal.HYPERTROPHY, 3, 15, Equipment.NO_EQUIPMENT));
+	    assertNotNull(new UserProfile(80, Level.ADVANCED, Goal.ENDURANCE, 3, 15, Equipment.HOME));
+	    assertNotNull(new UserProfile(80, Level.ADVANCED, Goal.WEIGHT_LOSS, 3, 15, Equipment.GYM));
+	}
 	
 	
 }

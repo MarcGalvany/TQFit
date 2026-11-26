@@ -75,5 +75,43 @@ class WorkoutControllerTest {
         assertEquals(90, profile.getSessionDuration());
         assertEquals(Equipment.HOME, profile.getEquipment());
     }
+    
+
+	/**
+	 * Comprova que el controlador rebutja un generador nul.
+	 */
+	@Test
+	void hauriaDeRebutjarGeneradorNull() {
+	    MockWorkoutView view = new MockWorkoutView();
+	
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new WorkoutController(null, view));
+	}
+	
+	/**
+	 * Comprova que el controlador rebutja una vista nul·la.
+	 */
+	@Test
+	void hauriaDeRebutjarViewNull() {
+	    MockWorkoutGenerator generator = new MockWorkoutGenerator((WorkoutPlan) null);
+
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new WorkoutController(generator, null));
+	}
+	
+	/**
+	 * Comprova que es mostra el missatge exacte quan l'edat és inferior al mínim.
+	 */
+	@Test
+	void hauriaDeMostrarMissatgeCorrectePerEdatInvalida() {
+	    MockWorkoutGenerator generator = new MockWorkoutGenerator((WorkoutPlan) null);
+	    MockWorkoutView view = new MockWorkoutView();
+	    WorkoutController controller = new WorkoutController(generator, view);
+
+	    controller.generateRoutine(15, Level.BEGINNER, Goal.STRENGTH, 3, 60, Equipment.GYM);
+
+	    assertEquals("L'edat ha d'estar entre 16 i 80 anys", view.getShownError());
+	}
+
 
 }

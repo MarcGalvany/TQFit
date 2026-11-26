@@ -21,6 +21,11 @@ public class WorkoutController {
 	private WorkoutView view;
 	
 	public WorkoutController(WorkoutGenerator generator, WorkoutView view) {
+		
+	    if (generator == null || view == null) {
+	        throw new IllegalArgumentException("Les dependències no poden ser null");
+	    }
+	    
 		this.generator = generator;
 		this.view = view;
 	}

@@ -130,7 +130,7 @@ class WorkoutGeneratorTest {
 
         assertEquals(3, generatedExercise.getSets());
         assertEquals(10, generatedExercise.getRepetitions());
-    }
+    } 
     
     /**
      * Comprova que els exercicis generats per a un objectiu de resistència
