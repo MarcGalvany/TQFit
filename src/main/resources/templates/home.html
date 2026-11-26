@@ -7,7 +7,11 @@
     <title>TQFit | Your Workout Planner</title>
 
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
         body {
             font-family: 'Segoe UI', sans-serif;
@@ -24,8 +28,15 @@
             border-bottom: 1px solid #292e3a;
         }
 
-        .logo { font-size: 26px; font-weight: 800; color: #a3e635; }
-        .logo span { color: white; }
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: #a3e635;
+        }
+
+        .logo span {
+            color: white;
+        }
 
         .hero {
             text-align: center;
@@ -39,10 +50,19 @@
             font-weight: bold;
         }
 
-        h1 { font-size: 46px; margin: 15px 0; }
-        h1 span { color: #a3e635; }
+        h1 {
+            font-size: 46px;
+            margin: 15px 0;
+        }
 
-        .hero p { color: #9ca3af; font-size: 16px; }
+        h1 span {
+            color: #a3e635;
+        }
+
+        .hero p {
+            color: #9ca3af;
+            font-size: 16px;
+        }
 
         .container {
             max-width: 850px;
@@ -53,7 +73,10 @@
             border-radius: 18px;
         }
 
-        .section-title { font-size: 20px; margin-bottom: 25px; }
+        .section-title {
+            font-size: 20px;
+            margin-bottom: 25px;
+        }
 
         .form-grid {
             display: grid;
@@ -61,9 +84,17 @@
             gap: 22px;
         }
 
-        .field { display: flex; flex-direction: column; gap: 9px; }
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
 
-        label { font-size: 13px; color: #cbd5e1; font-weight: 600; }
+        label {
+            font-size: 13px;
+            color: #cbd5e1;
+            font-weight: 600;
+        }
 
         input, select {
             width: 100%;
@@ -76,9 +107,13 @@
             outline: none;
         }
 
-        input:focus, select:focus { border-color: #a3e635; }
+        input:focus, select:focus {
+            border-color: #a3e635;
+        }
 
-        .full { grid-column: 1 / -1; }
+        .full {
+            grid-column: 1 / -1;
+        }
 
         button {
             width: 100%;
@@ -94,7 +129,18 @@
             transition: 0.2s;
         }
 
-        button:hover { background: #bef264; transform: translateY(-2px); }
+        button:hover {
+            background: #bef264;
+            transform: translateY(-2px);
+        }
+
+        .error {
+            background: #7f1d1d;
+            color: #fecaca;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
 
         footer {
             text-align: center;
@@ -104,10 +150,22 @@
         }
 
         @media (max-width: 600px) {
-            h1 { font-size: 34px; }
-            .form-grid { grid-template-columns: 1fr; }
-            .container { margin: 0 15px 40px; padding: 23px; }
-            .full { grid-column: auto; }
+            h1 {
+                font-size: 34px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                margin: 0 15px 40px;
+                padding: 23px;
+            }
+
+            .full {
+                grid-column: auto;
+            }
         }
     </style>
 </head>
@@ -116,29 +174,45 @@
 
     <header>
         <div class="logo">TQ<span>FIT</span></div>
-        <div style="color:#9ca3af;font-size:13px;">YOUR PERSONAL WORKOUT PLANNER</div>
+        <div style="color:#9ca3af;font-size:13px;">
+            YOUR PERSONAL WORKOUT PLANNER
+        </div>
     </header>
 
     <section class="hero">
         <div class="tag">TRAIN SMARTER. GET STRONGER.</div>
         <h1>Build your <span>perfect routine.</span></h1>
-        <p>Personalized workouts designed around your goals, level and equipment.</p>
+        <p>
+            Personalized workouts designed around your goals,
+            level and equipment.
+        </p>
     </section>
 
     <main class="container">
+
         <h2 class="section-title">Configure your workout</h2>
 
-        <form>
+        <div th:if="${error}" class="error" th:text="${error}"></div>
+
+        <form method="POST" action="/generate">
+
             <div class="form-grid">
 
                 <div class="field">
                     <label for="age">Age</label>
-                    <input type="number" id="age" min="16" max="80" placeholder="e.g. 22" required>
+                    <input
+                        type="number"
+                        id="age"
+                        name="age"
+                        min="16"
+                        max="80"
+                        placeholder="e.g. 22"
+                        required>
                 </div>
 
                 <div class="field">
                     <label for="level">Training level</label>
-                    <select id="level" required>
+                    <select id="level" name="level" required>
                         <option value="">Select your level</option>
                         <option value="BEGINNER">Beginner</option>
                         <option value="INTERMEDIATE">Intermediate</option>
@@ -148,7 +222,7 @@
 
                 <div class="field">
                     <label for="goal">Training goal</label>
-                    <select id="goal" required>
+                    <select id="goal" name="goal" required>
                         <option value="">Select your goal</option>
                         <option value="STRENGTH">Strength</option>
                         <option value="HYPERTROPHY">Muscle growth</option>
@@ -159,17 +233,31 @@
 
                 <div class="field">
                     <label for="days">Training days per week</label>
-                    <input type="number" id="days" min="1" max="7" placeholder="e.g. 4" required>
+                    <input
+                        type="number"
+                        id="days"
+                        name="trainingDays"
+                        min="1"
+                        max="7"
+                        placeholder="e.g. 4"
+                        required>
                 </div>
 
                 <div class="field">
                     <label for="duration">Session duration (minutes)</label>
-                    <input type="number" id="duration" min="15" max="180" placeholder="e.g. 60" required>
+                    <input
+                        type="number"
+                        id="duration"
+                        name="sessionDuration"
+                        min="15"
+                        max="180"
+                        placeholder="e.g. 60"
+                        required>
                 </div>
 
                 <div class="field">
                     <label for="equipment">Available equipment</label>
-                    <select id="equipment" required>
+                    <select id="equipment" name="equipment" required>
                         <option value="">Select equipment</option>
                         <option value="GYM">Full gym</option>
                         <option value="HOME">Home equipment</option>
@@ -179,11 +267,17 @@
 
             </div>
 
-            <button type="button">GENERATE MY WORKOUT →</button>
+            <button type="submit">
+                GENERATE MY WORKOUT →
+            </button>
+
         </form>
+
     </main>
 
-    <footer>© 2026 TQFit · Train smarter, live stronger.</footer>
+    <footer>
+        © 2026 TQFit · Train smarter, live stronger.
+    </footer>
 
 </body>
 </html>
