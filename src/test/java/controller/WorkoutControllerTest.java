@@ -75,5 +75,18 @@ class WorkoutControllerTest {
         assertEquals(90, profile.getSessionDuration());
         assertEquals(Equipment.HOME, profile.getEquipment());
     }
+    
+
+	/**
+	 * Comprova que el controlador rebutja un generador nul.
+	 */
+	@Test
+	void hauriaDeRebutjarGeneradorNull() {
+	    MockWorkoutView view = new MockWorkoutView();
+	
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new WorkoutController(null, view));
+	}
+
 
 }
