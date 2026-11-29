@@ -116,5 +116,17 @@ class WorkoutPlanTest {
         assertFalse(plan.containsExercise("Flexions"));
     }
     
+    // Loop testing (bucle aniuat de containsExercise): 1 iteració del bucle extern
+    // i 1 del bucle intern. La sessió conté l'exercici → true.
+    @Test
+    void hauriaDeTrobarExerciciEnUnaSessio() {
+        WorkoutPlan plan = new WorkoutPlan();
+        WorkoutSession session = new WorkoutSession(60);
+        session.addExercise(new Exercise("Flexions", "Pit", 3, 12));
+        plan.addSession(DayOfWeek.MONDAY, session);
+
+        assertTrue(plan.containsExercise("Flexions"));
+    }
+    
     
 }
