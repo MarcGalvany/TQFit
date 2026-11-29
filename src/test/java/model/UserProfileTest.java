@@ -24,6 +24,13 @@ class UserProfileTest {
 	}
 	
 	@Test
+	void hauriaDePermetreEdatIntermedia() {
+	    UserProfile profile = new UserProfile(22);
+
+	    assertEquals(22, profile.getAge());  //edat intermèdia
+	}
+	
+	@Test
 	void hauriaDePermetreEdatMinima() {
 	    UserProfile profile = new UserProfile(16);
 
@@ -37,12 +44,6 @@ class UserProfileTest {
 	    assertEquals(80, profile.getAge());   //edat igual a 80 anys
 	}
 	
-	@Test
-	void hauriaDePermetreEdatIntermedia() {
-	    UserProfile profile = new UserProfile(22);
-
-	    assertEquals(22, profile.getAge());  //edat intermèdia
-	}
 	
 	@Test
 	void hauriaDeRebutjarEdatNegativa() {
@@ -58,17 +59,11 @@ class UserProfileTest {
 	
 	//NIVELL D'EXPERIÈNCIA CORRECTE
 	
-	@Test
+	@Test 
 	void hauriaDeCrearPerfilAmbNivellPrincipiant() {
 	    UserProfile profile = new UserProfile(22, Level.BEGINNER);
 
 	    assertEquals(Level.BEGINNER, profile.getLevel()); //Perfil nivell BEGINNER
-	}
-	
-	@Test
-	void hauriaDeRebutjarNivellNull() {
-	    assertThrows(IllegalArgumentException.class,
-	            () -> new UserProfile(22, null));  		//valor null
 	}
 	
 	@Test
@@ -85,6 +80,12 @@ class UserProfileTest {
 	    assertEquals(Level.ADVANCED, profile.getLevel());       //Perfil nivell ADVANCED
 	}
 	
+	@Test
+	void hauriaDeRebutjarNivellNull() {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(22, null));  		//valor null
+	}
+	
 	// OBJECTIU ENTRENAMENT (GOAL) CORRECTE
 	
 	@Test
@@ -92,12 +93,6 @@ class UserProfileTest {
 	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH);
 
 	    assertEquals(Goal.STRENGTH, profile.getGoal());     //Perfil goal STRENGTH
-	}
-	
-	@Test
-	void hauriaDeRebutjarObjectiuNull() {
-	    assertThrows(IllegalArgumentException.class,
-	            () -> new UserProfile(22, Level.BEGINNER, null)); //valor null
 	}
 	
 	@Test
@@ -119,6 +114,12 @@ class UserProfileTest {
 	    UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.WEIGHT_LOSS);
 
 	    assertEquals(Goal.WEIGHT_LOSS, profile.getGoal());		//Perfil goal WEIGHT LOSS
+	}
+	
+	@Test
+	void hauriaDeRebutjarObjectiuNull() {
+	    assertThrows(IllegalArgumentException.class,
+	            () -> new UserProfile(22, Level.BEGINNER, null)); //valor null
 	}
 	
 	//TRAINING DAYS CORRECTE
