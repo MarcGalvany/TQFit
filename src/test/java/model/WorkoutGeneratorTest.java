@@ -3,6 +3,9 @@ package model;
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
+import static org.mockito.Mockito.*;
+
+import java.util.List;
 
 class WorkoutGeneratorTest {
 
@@ -391,7 +394,33 @@ class WorkoutGeneratorTest {
 	    assertFalse(plan.getSessions().get(0).getExercises().isEmpty());
 	}
 
+    // Mock object (Mockito) de ExerciseCatalog: aïllem el generador del catàleg real.
+    // El mock retorna un únic exercici compatible i comprovem que el generador
+    // consulta el catàleg (expectation amb verify).
+    @Test
+    void hauriaDeGenerarRutinaAmbCatalegMock() {
+        ExerciseCatalog catalog = mock(ExerciseCatalog.class);
+        Exercise flexions = new Exercise("Flexions", "Pit", 3, 12, Level.BEGINNER, Equipment.NO_EQUIPMENT);
+        when(catalog.getExercises()).thenReturn(List.of(flexions));
 
+        UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 1, 60, Equipment.NO_EQUIPMENT);
+        WorkoutPlan plan = new WorkoutGenerator(catalog).generateWorkout(profile);
+
+        assertEquals("Flexions", plan.getSessions().get(0).getExercises().get(0).getName());
+        verify(catalog).getExercises();
+    }
+
+    // Mock object (Mockito): catàleg buit → no es pot generar rutina → IllegalStateException.
+    @Test
+    void hauriaDeFallarAmbCatalegMockBuit() {
+        ExerciseCatalog catalog = mock(ExerciseCatalog.class);
+        when(catalog.getExercises()).thenReturn(List.of());
+
+        UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 1, 60, Equipment.NO_EQUIPMENT);
+
+        assertThrows(IllegalStateException.class,
+                () -> new WorkoutGenerator(catalog).generateWorkout(profile));
+    }
 
 
 

@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import static org.mockito.Mockito.*;
 class WorkoutSessionTest {
 
     // Partició vàlida: afegir un exercici a una sessió buida amb temps suficient.
@@ -127,5 +128,31 @@ class WorkoutSessionTest {
         assertThrows(UnsupportedOperationException.class,
                 () -> session.getExercises().add(
                         new Exercise("Flexions", "Pit", 3, 10)));
+    }
+    
+    // Mock object (Mockito) d'Exercise: controlem el nombre de sèries
+    // per comprovar el càlcul de durada sense crear un exercici real.
+    // 5 sèries * 2 min = 10 min.
+    @Test
+    void hauriaDeCalcularDuradaAmbExerciciMock() {
+        WorkoutSession session = new WorkoutSession(20);
+        Exercise exercise = mock(Exercise.class);
+        when(exercise.getName()).thenReturn("Exercici mock");
+        when(exercise.getSets()).thenReturn(5);
+
+        session.addExercise(exercise);
+
+        assertEquals(10, session.getTotalDuration());
+    }
+
+    // Mock object (Mockito): exercici amb 11 sèries (22 min) en una sessió de 20 min -> rebutjat.
+    @Test
+    void hauriaDeRebutjarExerciciMockQueSuperaLaDurada() {
+        WorkoutSession session = new WorkoutSession(20);
+        Exercise exercise = mock(Exercise.class);
+        when(exercise.getName()).thenReturn("Exercici mock");
+        when(exercise.getSets()).thenReturn(11);
+
+        assertThrows(IllegalArgumentException.class, () -> session.addExercise(exercise));
     }
 }
