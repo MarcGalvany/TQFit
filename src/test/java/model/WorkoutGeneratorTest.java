@@ -7,6 +7,9 @@ import static org.mockito.Mockito.*;
 
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
 class WorkoutGeneratorTest {
 
     /**
@@ -420,6 +423,115 @@ class WorkoutGeneratorTest {
 
         assertThrows(IllegalStateException.class,
                 () -> new WorkoutGenerator(catalog).generateWorkout(profile));
+    }
+    
+    
+    // PAIRWISE TESTING de generateWorkout amb 3 paràmetres: Level (3) x Goal (4) x Equipment (3).
+    // Totes les combinacions serien 36; amb pairwise n'hi ha prou amb 12 casos que cobreixen
+    // cada parella de valors (Level-Goal, Level-Equipment i Goal-Equipment) almenys un cop.
+    // Per a cada cas es comprova: només exercicis de nivell <= usuari, material compatible
+    // i sèries/repeticions segons l'objectiu.
+    @ParameterizedTest
+    @CsvSource({
+        // level,       goal,        equipment,    sets, reps
+        "BEGINNER,     STRENGTH,    NO_EQUIPMENT, 4, 5",
+        "INTERMEDIATE, STRENGTH,    HOME,         4, 5",
+        "ADVANCED,     STRENGTH,    GYM,          4, 5",
+        "INTERMEDIATE, HYPERTROPHY, NO_EQUIPMENT, 3, 10",
+        "ADVANCED,     HYPERTROPHY, HOME,         3, 10",
+        "BEGINNER,     HYPERTROPHY, GYM,          3, 10",
+        "ADVANCED,     ENDURANCE,   NO_EQUIPMENT, 3, 18",
+        "BEGINNER,     ENDURANCE,   HOME,         3, 18",
+        "INTERMEDIATE, ENDURANCE,   GYM,          3, 18",
+        "BEGINNER,     WEIGHT_LOSS, NO_EQUIPMENT, 3, 15",
+        "INTERMEDIATE, WEIGHT_LOSS, HOME,         3, 15",
+        "ADVANCED,     WEIGHT_LOSS, GYM,          3, 15"
+    })
+    void pairwiseGenerarRutina(Level level, Goal goal, Equipment equipment,
+                               int expectedSets, int expectedReps) {
+        ExerciseCatalog catalog = new ExerciseCatalog();
+        catalog.addExercise(new Exercise("Flexions", "Pit", 3, 12, Level.BEGINNER, Equipment.NO_EQUIPMENT));
+        catalog.addExercise(new Exercise("Sentadilla", "Cames", 3, 12, Level.BEGINNER, Equipment.NO_EQUIPMENT));
+        catalog.addExercise(new Exercise("Rem amb goma", "Esquena", 3, 12, Level.INTERMEDIATE, Equipment.HOME));
+        catalog.addExercise(new Exercise("Press banca", "Pit", 3, 12, Level.INTERMEDIATE, Equipment.GYM));
+        catalog.addExercise(new Exercise("Pes mort", "Cames", 3, 12, Level.ADVANCED, Equipment.GYM));
+        catalog.addExercise(new Exercise("Dominades", "Esquena", 3, 12, Level.ADVANCED, Equipment.NO_EQUIPMENT));
+
+        UserProfile profile = new UserProfile(22, level, goal, 1, 60, equipment);
+        WorkoutPlan plan = new WorkoutGenerator(catalog).generateWorkout(profile);
+
+        assertEquals(1, plan.getSessions().size());
+        for (Exercise e : plan.getSessions().get(0).getExercises()) {
+            assertTrue(e.getLevel().ordinal() <= level.ordinal());          // nivell adequat
+            assertTrue(materialCompatible(equipment, e.getEquipment()));     // material compatible
+            assertEquals(expectedSets, e.getSets());                         // sèries segons objectiu
+            assertEquals(expectedReps, e.getRepetitions());                  // repeticions segons objectiu
+        }
+    }
+
+    // Regla de compatibilitat de material (igual que al model):
+    // GYM ho permet tot, HOME tot excepte GYM, NO_EQUIPMENT només NO_EQUIPMENT.
+    private boolean materialCompatible(Equipment user, Equipment exercise) {
+        if (user == Equipment.GYM) {
+            return true;
+        }
+        if (user == Equipment.HOME) {
+            return exercise != Equipment.GYM;
+        }
+        return exercise == Equipment.NO_EQUIPMENT;
+    }
+    
+    
+    // Catàleg amb 3 grups musculars diferents per als tests de loop testing.
+    private ExerciseCatalog catalegTresGrups() {
+        ExerciseCatalog catalog = new ExerciseCatalog();
+        catalog.addExercise(new Exercise("Flexions", "Pit", 3, 12, Level.BEGINNER, Equipment.NO_EQUIPMENT));
+        catalog.addExercise(new Exercise("Sentadilla", "Cames", 3, 12, Level.BEGINNER, Equipment.NO_EQUIPMENT));
+        catalog.addExercise(new Exercise("Superman", "Esquena", 3, 12, Level.BEGINNER, Equipment.NO_EQUIPMENT));
+        return catalog;
+    }
+
+    // Loop testing (bucle aniuat de generateWorkout, bucle EXTERN de dies): 2 iteracions.
+    @Test
+    void loopExternDosDies() {
+        UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 2, 60, Equipment.NO_EQUIPMENT);
+
+        WorkoutPlan plan = new WorkoutGenerator(catalegTresGrups()).generateWorkout(profile);
+
+        assertEquals(2, plan.getSessions().size());
+    }
+
+    // Loop testing (bucle aniuat, bucle EXTERN de dies): màxim d'iteracions (7 dies).
+    @Test
+    void loopExternSetDies() {
+        UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 7, 60, Equipment.NO_EQUIPMENT);
+
+        WorkoutPlan plan = new WorkoutGenerator(catalegTresGrups()).generateWorkout(profile);
+
+        assertEquals(7, plan.getSessions().size());
+    }
+
+    // Loop testing (bucle aniuat, bucle INTERN d'exercicis): 0 exercicis compatibles.
+    // Cap exercici és apte per a un BEGINNER → no es pot generar la rutina.
+    @Test
+    void loopInternZeroExercicisCompatibles() {
+        ExerciseCatalog catalog = new ExerciseCatalog();
+        catalog.addExercise(new Exercise("Dominades", "Esquena", 3, 8, Level.ADVANCED, Equipment.NO_EQUIPMENT));
+        UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 1, 60, Equipment.NO_EQUIPMENT);
+
+        assertThrows(IllegalStateException.class,
+                () -> new WorkoutGenerator(catalog).generateWorkout(profile));
+    }
+
+    // Loop testing (bucle aniuat, bucle INTERN d'exercicis): diverses iteracions.
+    // 1 dia i 3 exercicis compatibles → tots tres a la mateixa sessió.
+    @Test
+    void loopInternDiversosExercicis() {
+        UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 1, 60, Equipment.NO_EQUIPMENT);
+
+        WorkoutPlan plan = new WorkoutGenerator(catalegTresGrups()).generateWorkout(profile);
+
+        assertEquals(3, plan.getSessions().get(0).getExercises().size());
     }
 
 
