@@ -46,5 +46,11 @@ public class WorkoutPlan {
         return List.copyOf(sessions.values());
     }
     
+    // Indica si algun exercici amb aquest nom és a alguna sessió del pla.
+    // plaBuitNoConteCapExercici()
+    public boolean containsExercise(String name) {
+        return false;
+    }
+    
     
 }
