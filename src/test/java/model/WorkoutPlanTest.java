@@ -128,5 +128,36 @@ class WorkoutPlanTest {
         assertTrue(plan.containsExercise("Flexions"));
     }
     
+    // Loop testing (bucle aniuat): diverses iteracions dels dos bucles.
+    // 3 sessions amb 2 exercicis cadascuna; l'exercici buscat és l'últim de l'última sessió.
+    @Test
+    void hauriaDeTrobarExerciciALUltimaSessio() {
+        WorkoutPlan plan = new WorkoutPlan();
+        plan.addSession(DayOfWeek.MONDAY, sessioAmb("Flexions", "Sentadilla"));
+        plan.addSession(DayOfWeek.WEDNESDAY, sessioAmb("Planxa", "Burpees"));
+        plan.addSession(DayOfWeek.FRIDAY, sessioAmb("Superman", "Dominades"));
+
+        assertTrue(plan.containsExercise("Dominades"));
+    }
+
+    // Loop testing (bucle aniuat): recorregut complet sense trobar-lo → false.
+    @Test
+    void noHauriaDeTrobarExerciciInexistent() {
+        WorkoutPlan plan = new WorkoutPlan();
+        plan.addSession(DayOfWeek.MONDAY, sessioAmb("Flexions", "Sentadilla"));
+        plan.addSession(DayOfWeek.WEDNESDAY, sessioAmb("Planxa", "Burpees"));
+
+        assertFalse(plan.containsExercise("Press banca"));
+    }
+
+    // Crea una sessió de 60 min amb els dos exercicis indicats.
+    private WorkoutSession sessioAmb(String primer, String segon) {
+        WorkoutSession session = new WorkoutSession(60);
+        session.addExercise(new Exercise(primer, "Grup", 3, 12));
+        session.addExercise(new Exercise(segon, "Grup", 3, 12));
+        return session;
+    }
+    
+    
     
 }
