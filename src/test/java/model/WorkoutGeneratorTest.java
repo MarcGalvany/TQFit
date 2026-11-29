@@ -480,6 +480,59 @@ class WorkoutGeneratorTest {
         }
         return exercise == Equipment.NO_EQUIPMENT;
     }
+    
+    
+    // Catàleg amb 3 grups musculars diferents per als tests de loop testing.
+    private ExerciseCatalog catalegTresGrups() {
+        ExerciseCatalog catalog = new ExerciseCatalog();
+        catalog.addExercise(new Exercise("Flexions", "Pit", 3, 12, Level.BEGINNER, Equipment.NO_EQUIPMENT));
+        catalog.addExercise(new Exercise("Sentadilla", "Cames", 3, 12, Level.BEGINNER, Equipment.NO_EQUIPMENT));
+        catalog.addExercise(new Exercise("Superman", "Esquena", 3, 12, Level.BEGINNER, Equipment.NO_EQUIPMENT));
+        return catalog;
+    }
+
+    // Loop testing (bucle aniuat de generateWorkout, bucle EXTERN de dies): 2 iteracions.
+    @Test
+    void loopExternDosDies() {
+        UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 2, 60, Equipment.NO_EQUIPMENT);
+
+        WorkoutPlan plan = new WorkoutGenerator(catalegTresGrups()).generateWorkout(profile);
+
+        assertEquals(2, plan.getSessions().size());
+    }
+
+    // Loop testing (bucle aniuat, bucle EXTERN de dies): màxim d'iteracions (7 dies).
+    @Test
+    void loopExternSetDies() {
+        UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 7, 60, Equipment.NO_EQUIPMENT);
+
+        WorkoutPlan plan = new WorkoutGenerator(catalegTresGrups()).generateWorkout(profile);
+
+        assertEquals(7, plan.getSessions().size());
+    }
+
+    // Loop testing (bucle aniuat, bucle INTERN d'exercicis): 0 exercicis compatibles.
+    // Cap exercici és apte per a un BEGINNER → no es pot generar la rutina.
+    @Test
+    void loopInternZeroExercicisCompatibles() {
+        ExerciseCatalog catalog = new ExerciseCatalog();
+        catalog.addExercise(new Exercise("Dominades", "Esquena", 3, 8, Level.ADVANCED, Equipment.NO_EQUIPMENT));
+        UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 1, 60, Equipment.NO_EQUIPMENT);
+
+        assertThrows(IllegalStateException.class,
+                () -> new WorkoutGenerator(catalog).generateWorkout(profile));
+    }
+
+    // Loop testing (bucle aniuat, bucle INTERN d'exercicis): diverses iteracions.
+    // 1 dia i 3 exercicis compatibles → tots tres a la mateixa sessió.
+    @Test
+    void loopInternDiversosExercicis() {
+        UserProfile profile = new UserProfile(22, Level.BEGINNER, Goal.STRENGTH, 1, 60, Equipment.NO_EQUIPMENT);
+
+        WorkoutPlan plan = new WorkoutGenerator(catalegTresGrups()).generateWorkout(profile);
+
+        assertEquals(3, plan.getSessions().get(0).getExercises().size());
+    }
 
 
 

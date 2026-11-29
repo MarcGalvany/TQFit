@@ -69,4 +69,18 @@ class ExerciseCatalogTest {
         assertThrows(IllegalArgumentException.class, () -> catalog.addExercise(segon));
         verify(primer).getName();
     }
+    
+    // Loop testing (bucle simple d'addExercise): diverses iteracions.
+    // Amb 3 exercicis al catàleg, el bucle de duplicats recorre els 3 abans d'afegir el 4t.
+    @Test
+    void hauriaDAfegirExerciciAmbDiversosAlCataleg() {
+        ExerciseCatalog catalog = new ExerciseCatalog();
+        catalog.addExercise(new Exercise("Sentadilla", "Cames", 3, 12));
+        catalog.addExercise(new Exercise("Flexions", "Pit", 3, 12));
+        catalog.addExercise(new Exercise("Planxa", "Abdomen", 3, 12));
+
+        catalog.addExercise(new Exercise("Burpees", "Cos sencer", 3, 12));
+
+        assertEquals(4, catalog.getExercises().size());
+    }
 }
