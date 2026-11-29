@@ -1,0 +1,25 @@
+# CI de TQFit: a cada push i pull request cap a main
+# 1) comprova la qualitat del codi (Checkstyle) i 2) executa tots els tests.
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Checkstyle + tests
+        run: mvn -B verify
