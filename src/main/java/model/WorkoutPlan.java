@@ -47,8 +47,16 @@ public class WorkoutPlan {
     }
     
     // Indica si algun exercici amb aquest nom és a alguna sessió del pla.
-    // plaBuitNoConteCapExercici()
+    // Bucle aniuat: extern = sessions del pla, intern = exercicis de cada sessió.
+    // plaBuitNoConteCapExercici(), hauriaDeTrobarExerciciEnUnaSessio()
     public boolean containsExercise(String name) {
+        for (WorkoutSession session : sessions.values()) {
+            for (Exercise exercise : session.getExercises()) {
+                if (exercise.getName().equals(name)) {
+                    return true;
+                }
+            }
+        }
         return false;
     }
     
