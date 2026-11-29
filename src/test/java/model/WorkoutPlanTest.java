@@ -107,5 +107,14 @@ class WorkoutPlanTest {
         verifyNoInteractions(session);
     }
     
+    // Loop testing (bucle aniuat de containsExercise): 0 iteracions del bucle extern.
+    // Un pla sense sessions no conté cap exercici.
+    @Test
+    void plaBuitNoConteCapExercici() {
+        WorkoutPlan plan = new WorkoutPlan();
+
+        assertFalse(plan.containsExercise("Flexions"));
+    }
+    
     
 }
