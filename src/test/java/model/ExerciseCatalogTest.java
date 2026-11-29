@@ -5,7 +5,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 import org.junit.jupiter.api.Test;
-
+import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.*;
 class ExerciseCatalogTest {
 
     // Partició vàlida: afegir un exercici a un catàleg buit.
@@ -51,5 +52,21 @@ class ExerciseCatalogTest {
 
         assertThrows(UnsupportedOperationException.class,
                 () -> catalog.getExercises().add(exercise));
+    }
+    
+    // Mock object (Mockito) d'Exercise: dos mocks amb el mateix nom → el catàleg
+    // ha de detectar el duplicat consultant el nom (verify sobre getName).
+    @Test
+    void hauriaDeRebutjarDuplicatAmbExercicisMock() {
+        ExerciseCatalog catalog = new ExerciseCatalog();
+        Exercise primer = mock(Exercise.class);
+        Exercise segon = mock(Exercise.class);
+        when(primer.getName()).thenReturn("Sentadilla");
+        when(segon.getName()).thenReturn("Sentadilla");
+
+        catalog.addExercise(primer);
+
+        assertThrows(IllegalArgumentException.class, () -> catalog.addExercise(segon));
+        verify(primer).getName();
     }
 }

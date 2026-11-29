@@ -3,7 +3,7 @@ package model;
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
-
+import static org.mockito.Mockito.*;
 class WorkoutPlanTest {
 
     /**
@@ -93,4 +93,19 @@ class WorkoutPlanTest {
         assertTrue(plan.getSessions().contains(dimecres));
         assertTrue(plan.getSessions().contains(divendres));
     }
+    
+    // Mock object (Mockito) de WorkoutSession: el pla només ha de guardar la sessió,
+    // sense cridar cap dels seus mètodes (verifyNoInteractions).
+    @Test
+    void hauriaDeGuardarSessioMockSenseInteractuarHi() {
+        WorkoutPlan plan = new WorkoutPlan();
+        WorkoutSession session = mock(WorkoutSession.class);
+
+        plan.addSession(DayOfWeek.TUESDAY, session);
+
+        assertSame(session, plan.getSessions().get(0));
+        verifyNoInteractions(session);
+    }
+    
+    
 }
